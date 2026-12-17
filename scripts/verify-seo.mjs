@@ -7,7 +7,7 @@ const base = 'https://yourgrowth.digital';
 const servicePages = ['website-development', 'meta-ads', 'whatsapp-automation', 'social-media-content', 'business-automation'].map(slug => 'services/' + slug);
 const guidePages = ['whatsapp-business-app-vs-api', 'meta-ads-for-small-business-india', 'business-website-checklist'].map(slug => 'guides/' + slug);
 const routes = ['', 'services', ...servicePages, 'about', 'guides', ...guidePages, 'comparison', 'calculator', 'case-studies', 'process', 'contact'];
-const faqRoutes = new Set(['', 'services', 'about', 'process', 'contact', ...servicePages, ...guidePages]);
+const faqRoutes = new Set(['', 'services', 'about', 'process', 'guides', 'contact', ...servicePages, ...guidePages]);
 const titles = new Set();
 const descriptions = new Set();
 const strip = value => value.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();

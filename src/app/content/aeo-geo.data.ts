@@ -175,7 +175,7 @@ export const USE_CASES: readonly BusinessUseCase[] = [
   }
 ];
 
-export const PAGE_FAQS: Record<'services' | 'about' | 'process', readonly FaqEntry[]> = {
+export const PAGE_FAQS: Record<'services' | 'about' | 'process' | 'guides', readonly FaqEntry[]> = {
   services: [
     {
       question: 'Which YourGrowth service should a business start with?',
@@ -216,6 +216,20 @@ export const PAGE_FAQS: Record<'services' | 'about' | 'process', readonly FaqEnt
     {
       question: 'Who owns the domain, website files, and Meta ad accounts?',
       answer: 'Your business owns its domain, website files, Meta Business ad accounts, and customer data. Account access and handover deliverables are defined in your proposal and reviewed together at launch.'
+    }
+  ],
+  guides: [
+    {
+      question: 'Who are the YourGrowth business guides written for?',
+      answer: 'These guides are written for owners, founders, and sales teams at small and growing Indian businesses who want practical, factual answers before choosing a website build, Meta ad campaign, or WhatsApp setup.'
+    },
+    {
+      question: 'How often are the guides updated?',
+      answer: 'Each guide lists its update date and official sources from Meta, Google, and Indian policy notifications so details reflect platform pricing and rules at the date checked.'
+    },
+    {
+      question: 'Can YourGrowth implement what is covered in these guides?',
+      answer: 'Yes. Each guide links directly to the matching YourGrowth service — website development, Meta ads management, or WhatsApp Business automation — or you can call or WhatsApp +91 9026231351.'
     }
   ]
 };

@@ -26,9 +26,9 @@ import { SocialProofComponent } from '../../components/social-proof/social-proof
         </div>
 
         <h1 class="font-heading text-2xl xs:text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight mb-3 sm:mb-4">
-          See How Your Business Could <br class="hidden sm:inline" />
+          Illustrative Use Cases: <br class="hidden sm:inline" />
           <span class="text-transparent bg-clip-text bg-gradient-to-r from-sunset-rose via-electric-violet to-cyber-cyan">
-            Work With Fewer Gaps.
+            Practical Setups for Indian Businesses.
           </span>
         </h1>
 
@@ -58,6 +58,8 @@ import { SocialProofComponent } from '../../components/social-proof/social-proof
 
       <!-- Working Principles -->
       <app-social-proof></app-social-proof>
+
+      <p class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 text-sm text-slate-600 text-center">Explore <a routerLink="/services/website-development" class="font-semibold text-electric-violet underline underline-offset-4">websites</a>, <a routerLink="/services/whatsapp-automation" class="font-semibold text-electric-violet underline underline-offset-4">WhatsApp workflows</a>, <a routerLink="/services/social-media-content" class="font-semibold text-electric-violet underline underline-offset-4">social media content</a>, and our <a routerLink="/guides" class="font-semibold text-electric-violet underline underline-offset-4">guides</a>.</p>
 
     </div>
   `

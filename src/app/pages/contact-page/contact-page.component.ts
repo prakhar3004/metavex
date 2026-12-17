@@ -25,9 +25,9 @@ import { FaqComponent } from '../../components/faq/faq.component';
         </div>
 
         <h1 class="font-heading text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight mb-4">
-          Tell Us What Is Holding <br class="hidden sm:inline" />
+          Contact YourGrowth: <br class="hidden sm:inline" />
           <span class="text-transparent bg-clip-text bg-gradient-to-r from-sunset-rose via-electric-violet to-cyber-cyan">
-            Your Business Back.
+            Discuss Your Website, Ads or Automation.
           </span>
         </h1>
 

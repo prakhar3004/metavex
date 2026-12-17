@@ -26,9 +26,9 @@ import { PAGE_FAQS } from '../../content/aeo-geo.data';
         </div>
 
         <h1 class="font-heading text-2xl xs:text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight mb-4">
-          A Clear Plan. <br class="hidden sm:inline" />
+          How YourGrowth Works: <br class="hidden sm:inline" />
           <span class="text-transparent bg-clip-text bg-gradient-to-r from-sunset-rose via-electric-violet to-cyber-cyan">
-            A Practical Way Forward.
+            Plan, Build, Test & Launch.
           </span>
         </h1>
 
@@ -99,7 +99,7 @@ import { PAGE_FAQS } from '../../content/aeo-geo.data';
       <!-- Process FAQs (mirrored in FAQPage schema) -->
       <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16" aria-labelledby="faq-heading">
         <h2 id="faq-heading" class="font-heading text-xl sm:text-3xl font-extrabold text-slate-900 text-center mb-6 sm:mb-8">Process Questions</h2>
-        <div class="space-y-3">
+        <div class="space-y-3 mb-8">
           @for (faq of faqs; track faq.question) {
             <details class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
               <summary class="min-h-11 cursor-pointer font-heading text-sm sm:text-base font-bold text-slate-900 leading-relaxed py-2">{{ faq.question }}</summary>
@@ -107,6 +107,7 @@ import { PAGE_FAQS } from '../../content/aeo-geo.data';
             </details>
           }
         </div>
+        <p class="text-center text-sm text-slate-600">Explore our <a routerLink="/services/website-development" class="font-semibold text-electric-violet underline underline-offset-4">website development</a>, <a routerLink="/services/meta-ads" class="font-semibold text-electric-violet underline underline-offset-4">Meta ads</a>, and <a routerLink="/services/whatsapp-automation" class="font-semibold text-electric-violet underline underline-offset-4">WhatsApp automation</a> services, or read our <a routerLink="/guides" class="font-semibold text-electric-violet underline underline-offset-4">guides</a>.</p>
       </section>
 
     </div>

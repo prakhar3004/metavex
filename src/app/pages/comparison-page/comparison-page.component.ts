@@ -25,9 +25,9 @@ import { BeforeAfterComponent } from '../../components/before-after/before-after
         </div>
 
         <h1 class="font-heading text-2xl xs:text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight mb-3 sm:mb-4">
-          Where Do Interested Customers <br class="hidden sm:inline" />
+          Customer Journey Gaps: <br class="hidden sm:inline" />
           <span class="text-transparent bg-clip-text bg-gradient-to-r from-sunset-rose via-electric-violet to-cyber-cyan">
-            Get Stuck?
+            Where Interested Visitors Get Stuck.
           </span>
         </h1>
 
@@ -118,6 +118,8 @@ import { BeforeAfterComponent } from '../../components/before-after/before-after
 
         </div>
       </section>
+
+      <p class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 text-sm text-slate-600 text-center">Fix these gaps with <a routerLink="/services/website-development" class="font-semibold text-electric-violet underline underline-offset-4">website development</a>, <a routerLink="/services/meta-ads" class="font-semibold text-electric-violet underline underline-offset-4">Meta ads</a>, <a routerLink="/services/whatsapp-automation" class="font-semibold text-electric-violet underline underline-offset-4">WhatsApp automation</a>, and <a routerLink="/services/business-automation" class="font-semibold text-electric-violet underline underline-offset-4">workflow automation</a>, or read our <a routerLink="/guides" class="font-semibold text-electric-violet underline underline-offset-4">guides</a>.</p>
 
     </div>
   `

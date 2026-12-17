@@ -73,7 +73,7 @@ export class PageTitleStrategy extends TitleStrategy {
       ? ['h1', '#short-answer-heading', '#takeaways-heading']
       : service || path === '/about'
         ? ['h1', '#glance-heading']
-        : path === '/' || path === '/services' || path === '/process' || path === '/contact'
+        : path === '/' || path === '/services' || path === '/process' || path === '/guides' || path === '/contact'
           ? ['h1', '#faq-heading']
           : ['h1'];
     const graph: Record<string, unknown>[] = [
@@ -163,7 +163,9 @@ export class PageTitleStrategy extends TitleStrategy {
             ? PAGE_FAQS.about
             : path === '/process'
               ? PAGE_FAQS.process
-              : null);
+              : path === '/guides'
+                ? PAGE_FAQS.guides
+                : null);
     if (faqs) graph.push({
       '@type': 'FAQPage', '@id': url + '#faq', isPartOf: { '@id': url + '#webpage' },
       mainEntity: faqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } }))

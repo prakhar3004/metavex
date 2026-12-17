@@ -27,9 +27,9 @@ import { SERVICE_PAGES } from '../service-detail/service-pages.data';
         </div>
 
         <h1 class="font-heading text-2xl xs:text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight mb-3 sm:mb-4">
-          A Clearer Website. Better Follow-Ups. <br class="hidden sm:inline" />
+          Digital Services for Indian Businesses: <br class="hidden sm:inline" />
           <span class="text-transparent bg-clip-text bg-gradient-to-r from-sunset-rose via-electric-violet to-cyber-cyan">
-            A More Connected Business.
+            Websites, Meta Ads & Automation.
           </span>
         </h1>
 
@@ -143,7 +143,7 @@ import { SERVICE_PAGES } from '../service-detail/service-pages.data';
       <!-- Services FAQs (mirrored in FAQPage schema) -->
       <section class="max-w-4xl mx-auto px-3.5 sm:px-6 lg:px-8 mt-12 sm:mt-16" aria-labelledby="faq-heading">
         <h2 id="faq-heading" class="font-heading text-xl sm:text-3xl font-extrabold text-slate-900 text-center mb-6 sm:mb-8">Common Questions About Services</h2>
-        <div class="space-y-3">
+        <div class="space-y-3 mb-8">
           @for (faq of faqs; track faq.question) {
             <details class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
               <summary class="min-h-11 cursor-pointer font-heading text-sm sm:text-base font-bold text-slate-900 leading-relaxed py-2">{{ faq.question }}</summary>
@@ -151,6 +151,7 @@ import { SERVICE_PAGES } from '../service-detail/service-pages.data';
             </details>
           }
         </div>
+        <p class="text-center text-sm text-slate-600">Prefer reading first? Read our <a routerLink="/guides" class="font-semibold text-electric-violet underline underline-offset-4">guides on websites, Meta ads, and WhatsApp Business</a>.</p>
       </section>
 
     </div>

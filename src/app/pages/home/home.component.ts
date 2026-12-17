@@ -8,6 +8,7 @@ import { CaseStudiesComponent } from '../../components/case-studies/case-studies
 import { BlueprintComponent } from '../../components/blueprint/blueprint.component';
 import { SocialProofComponent } from '../../components/social-proof/social-proof.component';
 import { FaqComponent } from '../../components/faq/faq.component';
+import { GUIDES } from '../../pages/guides/guides.data';
 
 @Component({
   selector: 'app-home',
@@ -53,17 +54,17 @@ import { FaqComponent } from '../../components/faq/faq.component';
             </span>
           </div>
 
-          <!-- Main Headline (Honest, High Impact, Benefit-Focused) -->
+          <!-- Main Headline (Brand + Core Services + India) -->
           <h1 class="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 leading-[1.15] sm:leading-[1.1] mb-3 sm:mb-4">
-            Getting Clicks, But Too Few Customers?
+            Websites, Meta Ads & WhatsApp Automation
             <span class="block mt-1 text-transparent bg-clip-text bg-gradient-to-r from-sunset-rose via-electric-violet to-cyber-cyan drop-shadow-[0_4px_25px_rgba(255,46,99,0.22)]">
-              Make the Next Step Easier.
+              Built by YourGrowth for Indian Businesses.
             </span>
           </h1>
 
           <!-- High-Conversion Subtitle: Direct Fayda / Benefit -->
           <p class="max-w-2xl text-slate-600 text-base sm:text-lg font-normal leading-relaxed mb-6 sm:mb-7 px-1 sm:px-0">
-            Give visitors a clearer reason to choose you. YourGrowth builds websites, runs Meta ads, and connects WhatsApp follow-ups so interested people can explore your offer, get answers, and reach your team.
+            Getting clicks, but too few customers? Make the next step easier. YourGrowth builds fast websites, runs Meta ads, and connects WhatsApp follow-ups so interested people can explore your offer, get answers, and reach your team.
           </p>
 
           <!-- Dual Magnetic CTAs -->
@@ -188,6 +189,28 @@ import { FaqComponent } from '../../components/faq/faq.component';
 
       <!-- 8. WORKING PRINCIPLES -->
       <app-social-proof></app-social-proof>
+
+      <!-- 9. PRACTICAL GUIDES HUB -->
+      <section class="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" aria-labelledby="home-guides-heading">
+        <div class="text-center max-w-2xl mx-auto mb-7">
+          <span class="text-xs font-mono uppercase tracking-wider text-sunset-rose font-bold">Sourced Guides</span>
+          <h2 id="home-guides-heading" class="font-heading text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-3">Practical Guides From YourGrowth</h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Clear answers on business websites, Facebook and Instagram ads, and WhatsApp Business API rules in India.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          @for (guide of guides; track guide.slug) {
+            <article class="flex flex-col p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-sm hover:border-sunset-rose/35 hover:shadow-md transition-all">
+              <h3 class="font-heading font-bold text-base sm:text-lg text-slate-900 mb-2 leading-snug">
+                <a [routerLink]="'/guides/' + guide.slug" class="hover:text-sunset-rose transition-colors">{{ guide.title }}</a>
+              </h3>
+              <p class="text-sm leading-relaxed text-slate-600 mb-4 flex-1">{{ guide.keyTakeaways[0] }}</p>
+              <a [routerLink]="'/guides/' + guide.slug" class="text-xs font-heading font-bold text-electric-violet hover:text-sunset-rose transition-colors">Read Guide ({{ guide.readMinutes }} min) →</a>
+            </article>
+          }
+        </div>
+        <p class="mt-6 text-center text-sm text-slate-600"><a routerLink="/guides" class="font-semibold text-electric-violet underline underline-offset-4">Browse all YourGrowth guides →</a></p>
+      </section>
+
       <app-faq></app-faq>
 
     </div>
@@ -195,6 +218,7 @@ import { FaqComponent } from '../../components/faq/faq.component';
 })
 export class HomeComponent {
   public readonly showHeroAnimation = signal(false);
+  public readonly guides = GUIDES;
 
   constructor() {
     afterNextRender(() => this.showHeroAnimation.set(

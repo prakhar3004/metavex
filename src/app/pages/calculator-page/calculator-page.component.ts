@@ -25,9 +25,9 @@ import { RoiCalculatorComponent, CalculatorMetrics } from '../../components/roi-
         </div>
 
         <h1 class="font-heading text-2xl xs:text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight mb-3 sm:mb-4">
-          Explore a Change. <br class="hidden sm:inline" />
+          Business Growth Planner: <br class="hidden sm:inline" />
           <span class="text-transparent bg-clip-text bg-gradient-to-r from-sunset-rose via-electric-violet to-cyber-cyan">
-            Understand the Numbers.
+            Explore Revenue & Time Scenarios.
           </span>
         </h1>
 
@@ -70,6 +70,8 @@ import { RoiCalculatorComponent, CalculatorMetrics } from '../../components/roi-
 
         </div>
       </section>
+
+      <p class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 text-sm text-slate-600 text-center">Explore <a routerLink="/services" class="font-semibold text-electric-violet underline underline-offset-4">YourGrowth digital services</a>, compare <a routerLink="/guides/meta-ads-for-small-business-india" class="font-semibold text-electric-violet underline underline-offset-4">Meta ads budgets</a>, or check <a routerLink="/process" class="font-semibold text-electric-violet underline underline-offset-4">how projects work</a>.</p>
 
     </div>
   `
