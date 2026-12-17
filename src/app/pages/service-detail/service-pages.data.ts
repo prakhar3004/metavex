@@ -1,5 +1,5 @@
 // One entry per public service page. Page content, Service schema and FAQ schema all read from here.
-// Only describe work MetaVex offers. Do not add unverified results, ratings or guarantees.
+// Only describe work YourGrowth offers. Do not add unverified results, ratings or guarantees.
 export interface ServicePage {
   slug: string;
   name: string;
@@ -24,7 +24,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     icon: '⚡',
     eyebrow: 'Website Development Services',
     h1: 'Website Development for Growing Indian Businesses',
-    intro: 'MetaVex Digital designs and builds fast, mobile-first websites that explain what you offer and make it easy for visitors to call, WhatsApp, book, or pay. Whether you need a new business website, a few landing pages, or an online store, we plan each page around the questions your customers ask before they contact you.',
+    intro: 'YourGrowth designs and builds fast, mobile-first websites that explain what you offer and make it easy for visitors to call, WhatsApp, book, or pay. Whether you need a new business website, a few landing pages, or an online store, we plan each page around the questions your customers ask before they contact you.',
     forWhom: [
       'Visitors reach your website but rarely call, message, or fill in a form.',
       'Your current site is slow or hard to use on a phone.',
@@ -52,12 +52,12 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       'Ongoing hosting, maintenance, and support requirements'
     ],
     faqs: [
-      { question: 'How much does website development cost with MetaVex Digital?', answer: 'It depends on the number of pages, features, integrations, and support you need. You receive a written breakdown of fees, hosting, and any recurring platform costs before the work starts.' },
+      { question: 'How much does website development cost with YourGrowth?', answer: 'It depends on the number of pages, features, integrations, and support you need. You receive a written breakdown of fees, hosting, and any recurring platform costs before the work starts.' },
       { question: 'Can you improve my existing website instead of rebuilding it?', answer: 'Yes, when that makes sense. We review your current site first. Targeted changes to content, speed, or contact options may be enough; a rebuild is suggested only when the current setup limits what you need.' },
       { question: 'Will my website work well on mobile phones?', answer: 'Yes. Every layout is planned for phones first and tested on common screen sizes, because many visitors browse on their phones.' },
       { question: 'Do you help with SEO when building a website?', answer: 'We set up the technical foundations, including page titles, descriptions, structured data, a sitemap, and fast-loading pages. Rankings depend on competition, content, and time, so no position on Google is guaranteed.' }
     ],
-    whatsapp: 'Hi MetaVex Team, I want to discuss a website for my business.'
+    whatsapp: 'Hi YourGrowth Team, I want to discuss a website for my business.'
   },
   {
     slug: 'meta-ads',
@@ -66,7 +66,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     icon: '🎯',
     eyebrow: 'Facebook & Instagram Ads',
     h1: 'Facebook & Instagram Ads Management (Meta Ads)',
-    intro: 'MetaVex Digital plans, sets up, and manages Facebook and Instagram ad campaigns for businesses across India. We connect your offer, audience, creative, and landing page or WhatsApp flow, then review the inquiry and sales data available to decide what to test next.',
+    intro: 'YourGrowth plans, sets up, and manages Facebook and Instagram ad campaigns for businesses across India. We connect your offer, audience, creative, and landing page or WhatsApp flow, then review the inquiry and sales data available to decide what to test next.',
     forWhom: [
       'You spend on boosted posts or ads but cannot tell what they bring in.',
       'Ads get clicks or likes, but few people send an inquiry or buy.',
@@ -99,7 +99,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       { question: 'Do I need a website to run Meta ads?', answer: 'Not always. Ads can lead to a WhatsApp chat, a Meta lead form, or your Instagram profile. A focused landing page often makes tracking and follow-up easier.' },
       { question: 'Who owns the ad account and data?', answer: 'We recommend running campaigns in your own Meta Business account and sharing access with us, so the account, pages, and data stay yours.' }
     ],
-    whatsapp: 'Hi MetaVex Team, I want to discuss Facebook and Instagram ads for my business.'
+    whatsapp: 'Hi YourGrowth Team, I want to discuss Facebook and Instagram ads for my business.'
   },
   {
     slug: 'whatsapp-automation',
@@ -108,7 +108,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     icon: '💬',
     eyebrow: 'WhatsApp Business Automation',
     h1: 'WhatsApp Automation for Business: Replies, Catalogs & Follow-Ups',
-    intro: 'MetaVex Digital sets up WhatsApp workflows that answer common questions, share catalogs or price lists, collect inquiry details, and remind your team to follow up. Customers get a faster first reply, and your team steps in when a real conversation is needed.',
+    intro: 'YourGrowth sets up WhatsApp workflows that answer common questions, share catalogs or price lists, collect inquiry details, and remind your team to follow up. Customers get a faster first reply, and your team steps in when a real conversation is needed.',
     forWhom: [
       'Your team answers the same questions on WhatsApp many times a day.',
       'Inquiries from ads or your website are missed or followed up late.',
@@ -141,7 +141,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       { question: 'Can WhatsApp inquiries be saved to Google Sheets or a CRM?', answer: 'Yes. Inquiry details can be recorded in Google Sheets, Zoho, or another CRM that supports integration, so your team can track follow-ups.' },
       { question: 'Is WhatsApp automation allowed?', answer: 'Yes, when it follows WhatsApp Business policies. Promotional messages need customer opt-in and approved templates, and flows are set up with those rules in mind.' }
     ],
-    whatsapp: 'Hi MetaVex Team, I want to discuss WhatsApp automation for my business.'
+    whatsapp: 'Hi YourGrowth Team, I want to discuss WhatsApp automation for my business.'
   },
   {
     slug: 'social-media-content',
@@ -150,7 +150,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     icon: '🔥',
     eyebrow: 'Social Media Content & Reels',
     h1: 'Social Media Content & Instagram Reels for Your Business',
-    intro: 'MetaVex Digital plans and creates Instagram Reels, posts, carousels, and stories that explain your products, answer common questions, and give people a reason to follow and contact your business. Content is planned around your customers, not only around trends.',
+    intro: 'YourGrowth plans and creates Instagram Reels, posts, carousels, and stories that explain your products, answer common questions, and give people a reason to follow and contact your business. Content is planned around your customers, not only around trends.',
     forWhom: [
       'Your social profiles are inactive or updated without a plan.',
       'You post regularly, but the content rarely leads to inquiries.',
@@ -183,7 +183,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       { question: 'Can social media content bring inquiries, not just likes?', answer: 'It can help when content answers real customer questions and makes the next step clear. We track profile visits and messages, but no number of followers, leads, or sales is guaranteed.' },
       { question: 'Can this content also be used in ads?', answer: 'Yes. If you choose our Meta ads service, posts and Reels that perform well organically can be tested as ads to reach more of the right people.' }
     ],
-    whatsapp: 'Hi MetaVex Team, I want to discuss social media content and Reels for my business.'
+    whatsapp: 'Hi YourGrowth Team, I want to discuss social media content and Reels for my business.'
   },
   {
     slug: 'business-automation',
@@ -192,7 +192,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     icon: '🤖',
     eyebrow: 'Business Workflow Automation',
     h1: 'Business Workflow Automation for Leads, Orders & Follow-Ups',
-    intro: 'MetaVex Digital connects the tools your business already uses, such as website forms, WhatsApp, Google Sheets, CRMs, and payment apps, so leads, orders, and follow-ups stay organised in one place. Less copying between apps means fewer missed customers and more time for real work.',
+    intro: 'YourGrowth connects the tools your business already uses, such as website forms, WhatsApp, Google Sheets, CRMs, and payment apps, so leads, orders, and follow-ups stay organised in one place. Less copying between apps means fewer missed customers and more time for real work.',
     forWhom: [
       'Leads arrive from ads, website forms, and WhatsApp and are tracked in different places.',
       'Your team copies the same details between apps and spreadsheets every day.',
@@ -225,6 +225,6 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       { question: 'Is my business too small for automation?', answer: 'Not necessarily. Even a simple workflow, such as saving every inquiry to one sheet and sending a reminder, can save time for a small team.' },
       { question: 'What happens if an automation stops working?', answer: 'Workflows are documented and tested before handover. Support and monitoring can be included in your plan so problems are noticed and fixed.' }
     ],
-    whatsapp: 'Hi MetaVex Team, I want to discuss automating my business workflows.'
+    whatsapp: 'Hi YourGrowth Team, I want to discuss automating my business workflows.'
   }
 ];

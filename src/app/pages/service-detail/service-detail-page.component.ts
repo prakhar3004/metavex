@@ -54,7 +54,7 @@ import { GUIDES } from '../guides/guides.data';
         <div class="rounded-2xl sm:rounded-3xl bg-white border-2 border-sunset-rose/20 p-5 sm:p-7 shadow-sm">
           <h2 id="glance-heading" class="font-heading text-lg sm:text-xl font-extrabold text-slate-900 mb-3">{{ page.label }} at a Glance</h2>
           <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm leading-relaxed">
-            <div><dt class="font-semibold text-slate-900">Provider</dt><dd class="text-slate-700"><a routerLink="/about" class="hover:text-sunset-rose">MetaVex Digital</a>, an Indian digital services startup</dd></div>
+            <div><dt class="font-semibold text-slate-900">Provider</dt><dd class="text-slate-700"><a routerLink="/about" class="hover:text-sunset-rose">YourGrowth</a>, an Indian digital services startup</dd></div>
             <div><dt class="font-semibold text-slate-900">Service area</dt><dd class="text-slate-700">Businesses across India</dd></div>
             <div><dt class="font-semibold text-slate-900">Pricing</dt><dd class="text-slate-700">Written quote based on scope, shared before work starts</dd></div>
             <div><dt class="font-semibold text-slate-900">How to start</dt><dd class="text-slate-700">Call or WhatsApp +91 9026231351, or send a brief on the <a routerLink="/contact" class="text-electric-violet underline underline-offset-4">contact page</a></dd></div>
@@ -112,7 +112,7 @@ import { GUIDES } from '../guides/guides.data';
               </li>
             }
           </ol>
-          <p class="mt-5 text-sm text-slate-600">See the full <a routerLink="/process" class="font-semibold text-electric-violet underline underline-offset-4">MetaVex project process</a>.</p>
+          <p class="mt-5 text-sm text-slate-600">See the full <a routerLink="/process" class="font-semibold text-electric-violet underline underline-offset-4">YourGrowth project process</a>.</p>
         </div>
       </section>
 
@@ -151,7 +151,7 @@ import { GUIDES } from '../guides/guides.data';
       <!-- Related services -->
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-labelledby="related-heading">
         <div class="rounded-2xl sm:rounded-3xl bg-white border border-slate-200 p-4 sm:p-8 shadow-sm">
-          <h2 id="related-heading" class="font-heading text-lg sm:text-2xl font-extrabold text-slate-900 mb-4 sm:mb-5">Other MetaVex Digital Services</h2>
+          <h2 id="related-heading" class="font-heading text-lg sm:text-2xl font-extrabold text-slate-900 mb-4 sm:mb-5">Other YourGrowth Services</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             @for (other of others; track other.slug) {
               <a [routerLink]="'/services/' + other.slug" class="p-4 rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-sunset-rose/40 transition-all hover:shadow-md group">

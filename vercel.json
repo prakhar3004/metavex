@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist/metavex/browser",
+  "outputDirectory": "dist/yourgrowth/browser",
   "routes": [
     {
       "continue": true,
@@ -16,13 +16,65 @@
     {
       "has": [
         {
-          "value": "www.metavex.digital",
+          "value": "www.yourgrowth.digital",
           "type": "host"
         }
       ],
       "status": 308,
       "headers": {
-        "Location": "https://metavex.digital/$1"
+        "Location": "https://yourgrowth.digital/$1"
+      },
+      "src": "/(.*)"
+    },
+    {
+      "has": [
+        {
+          "value": "metavex.digital",
+          "type": "host"
+        }
+      ],
+      "status": 301,
+      "headers": {
+        "Location": "https://yourgrowth.digital/$1"
+      },
+      "src": "/(.*)"
+    },
+    {
+      "has": [
+        {
+          "value": "www.metavex.digital",
+          "type": "host"
+        }
+      ],
+      "status": 301,
+      "headers": {
+        "Location": "https://yourgrowth.digital/$1"
+      },
+      "src": "/(.*)"
+    },
+    {
+      "has": [
+        {
+          "value": "metavex.design",
+          "type": "host"
+        }
+      ],
+      "status": 301,
+      "headers": {
+        "Location": "https://yourgrowth.digital/$1"
+      },
+      "src": "/(.*)"
+    },
+    {
+      "has": [
+        {
+          "value": "www.metavex.design",
+          "type": "host"
+        }
+      ],
+      "status": 301,
+      "headers": {
+        "Location": "https://yourgrowth.digital/$1"
       },
       "src": "/(.*)"
     },

@@ -12,7 +12,8 @@ export class SoundService {
     afterNextRender(() => {
     if (typeof window !== 'undefined') {
       try {
-        const saved = window.localStorage.getItem('metavex_sound_muted')
+        const saved = window.localStorage.getItem('yourgrowth_sound_muted')
+          ?? window.localStorage.getItem('metavex_sound_muted')
           ?? window.localStorage.getItem('nexorbit_sound_muted');
         if (saved !== null) this.isMuted.set(saved === 'true');
       } catch {
@@ -39,7 +40,7 @@ export class SoundService {
     this.isMuted.set(next);
     if (typeof window !== 'undefined') {
       try {
-        window.localStorage.setItem('metavex_sound_muted', String(next));
+        window.localStorage.setItem('yourgrowth_sound_muted', String(next));
       } catch {
         // A blocked preference store must not prevent navigation or interaction.
       }

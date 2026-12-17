@@ -1,19 +1,8 @@
 import { Component, signal, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { BusinessUseCase, USE_CASES } from '../../content/aeo-geo.data';
 import { ModalDirective } from '../../directives/modal.directive';
 import { SoundService } from '../../services/sound.service';
-
-interface BusinessUseCase {
-  id: string;
-  category: string;
-  title: string;
-  challenge: string;
-  approach: string;
-  steps: string[];
-  measures: string;
-  tags: string[];
-  color: string;
-}
 
 @Component({
   selector: 'app-case-studies',
@@ -79,44 +68,7 @@ interface BusinessUseCase {
 export class CaseStudiesComponent {
   public sound = inject(SoundService);
   public activeModal = signal<BusinessUseCase | null>(null);
-  public readonly useCases: BusinessUseCase[] = [
-    {
-      id: 'retail', category: 'Product Brands & Retail', color: '#FF2E63',
-      title: 'Help Shoppers Move From Browsing to an Inquiry',
-      challenge: 'People ask about sizes, pricing, and delivery across different chats. Your team repeats the same answers while shoppers wait.',
-      approach: 'A clear mobile catalog with a direct WhatsApp inquiry and useful product details.',
-      steps: ['Organise product information, options, and common questions on mobile-friendly pages.', 'Add product-specific WhatsApp inquiries so your team knows what the shopper is asking about.', 'Plan catalog replies and follow-up reminders around your ordering process.'],
-      measures: 'Product inquiries, reply time, completed orders, and questions that still need a manual answer.',
-      tags: ['Mobile Catalog', 'WhatsApp Inquiries', 'Follow-Ups']
-    },
-    {
-      id: 'b2b', category: 'Manufacturers & B2B Suppliers', color: '#7C3AED',
-      title: 'Make Quote Requests Easier to Handle',
-      challenge: 'Buyers need specifications and prices, but inquiries arrive without the details your sales team needs to prepare a quote.',
-      approach: 'A searchable product catalog and a short inquiry flow that collects relevant requirements.',
-      steps: ['Present specifications and downloadable product information in a clear catalog.', 'Collect the product, quantity, and requirement through a focused inquiry form or WhatsApp flow.', 'Send inquiry details to a shared lead list with an owner and a next action.'],
-      measures: 'Complete quote requests, time to prepare a reply, follow-up status, and sales conversations.',
-      tags: ['Product Specifications', 'Quote Requests', 'Lead Tracking']
-    },
-    {
-      id: 'appointments', category: 'Clinics & Appointment Businesses', color: '#0284C7',
-      title: 'Make Booking Details Easier to Find',
-      challenge: 'People need service information, directions, and appointment availability. Staff answer the same questions while managing bookings.',
-      approach: 'Clear service pages, a booking inquiry, and reminders linked to your agreed appointment process.',
-      steps: ['Explain services, location, and how to request an appointment on a mobile-friendly page.', 'Collect preferred times and route the inquiry to the team for availability confirmation.', 'Plan confirmation and reminder messages with a way to reschedule or speak to staff.'],
-      measures: 'Booking inquiries, confirmed appointments, attendance, and staff time spent on routine questions.',
-      tags: ['Service Pages', 'Booking Inquiries', 'Reminders']
-    },
-    {
-      id: 'property', category: 'Property & Consultation Businesses', color: '#10B981',
-      title: 'Give Your Sales Team More Useful Inquiry Details',
-      challenge: 'Inquiries arrive with little context, so your team spends time finding out the budget, location, and requirement before a useful conversation can start.',
-      approach: 'A focused landing page and a short inquiry flow that asks the questions your team actually needs.',
-      steps: ['Match the landing page to the specific offer promoted in the ad.', 'Ask for the customer’s requirement, preferred location, and budget range where relevant.', 'Share suitable information and route the inquiry to a team member for a personal follow-up.'],
-      measures: 'Relevant inquiries, contact rate, scheduled conversations, and follow-up completion.',
-      tags: ['Focused Landing Page', 'Inquiry Questions', 'Team Handover']
-    }
-  ];
+  public readonly useCases: readonly BusinessUseCase[] = USE_CASES;
   public openModal(item: BusinessUseCase) {
     this.sound.playClick();
     this.activeModal.set(item);

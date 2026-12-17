@@ -1,20 +1,6 @@
 import { Component, signal, inject } from '@angular/core';
+import { PROCESS_STEPS, ProcessStep } from '../../content/aeo-geo.data';
 import { SoundService } from '../../services/sound.service';
-
-interface BlueprintStep {
-  stepNumber: string;
-  duration: string;
-  title: string;
-  tagline: string;
-  shortDesc: string;
-  strategicFocus: string;
-  deliverables: { text: string; badge: string }[];
-  techUsed: string[];
-  themeColor: string;
-  icon: string;
-  kpiHighlight: string;
-  kpiLabel: string;
-}
 
 @Component({
   selector: 'app-blueprint',
@@ -97,9 +83,9 @@ interface BlueprintStep {
 
               <!-- Title (Full & Clear, No Truncation) -->
               <div>
-                <h4 class="font-heading font-bold text-sm sm:text-base text-slate-900 leading-snug group-hover:text-sunset-rose transition-colors mb-1">
+                <h3 class="font-heading font-bold text-sm sm:text-base text-slate-900 leading-snug group-hover:text-sunset-rose transition-colors mb-1">
                   {{ step.title }}
-                </h4>
+                </h3>
                 <p class="text-[11px] font-mono text-slate-500 font-medium">
                   {{ step.tagline }}
                 </p>
@@ -284,152 +270,9 @@ export class BlueprintComponent {
   public sound = inject(SoundService);
   public selectedIdx = signal<number>(0);
 
-  public steps = signal<BlueprintStep[]>([
-    {
-        "stepNumber": "01",
-        "duration": "Discovery",
-        "title": "Understand Your Business",
-        "tagline": "Find the Most Useful Starting Point",
-        "icon": "01",
-        "shortDesc": "We look at your offer, website, marketing, and inquiry process. You tell us what is working, what is difficult, and what you want to improve.",
-        "strategicFocus": "Identify the priority, the information we need, and what a useful outcome would look like.",
-        "deliverables": [
-            {
-                "text": "Review of your current website and customer journey",
-                "badge": "Review"
-            },
-            {
-                "text": "Discussion of your offer, audience, and goals",
-                "badge": "Context"
-            },
-            {
-                "text": "List of practical priorities",
-                "badge": "Priorities"
-            },
-            {
-                "text": "Proposed scope, costs, and milestones",
-                "badge": "Proposal"
-            }
-        ],
-        "techUsed": [
-            "Website Review",
-            "Journey Mapping",
-            "Business Discussion"
-        ],
-        "themeColor": "#BE185D",
-        "kpiHighlight": "Clear Priorities",
-        "kpiLabel": "Know what to work on first"
-    },
-    {
-        "stepNumber": "02",
-        "duration": "Design & Build",
-        "title": "Build Around the Agreed Goal",
-        "tagline": "Turn the Plan Into Something You Can Review",
-        "icon": "02",
-        "shortDesc": "We create the pages, campaign assets, or workflows included in your scope. You review the direction and share feedback at the agreed milestones.",
-        "strategicFocus": "Make your offer easy to understand and the next customer action easy to take.",
-        "deliverables": [
-            {
-                "text": "Page layouts and copy for the agreed scope",
-                "badge": "Website"
-            },
-            {
-                "text": "Inquiry or payment flow where needed",
-                "badge": "Customer Flow"
-            },
-            {
-                "text": "Campaign creatives where included",
-                "badge": "Content"
-            },
-            {
-                "text": "Workflow setup matched to your tools",
-                "badge": "Automation"
-            }
-        ],
-        "techUsed": [
-            "Web Development",
-            "Content Design",
-            "Payment Tools",
-            "Workflow Setup"
-        ],
-        "themeColor": "#7C3AED",
-        "kpiHighlight": "Useful by Design",
-        "kpiLabel": "Built around your customers and team"
-    },
-    {
-        "stepNumber": "03",
-        "duration": "Connect & Test",
-        "title": "Check the Whole Customer Journey",
-        "tagline": "Make Sure the Pieces Work Together",
-        "icon": "03",
-        "shortDesc": "We test the agreed inquiry flows, tracking, and integrations. Campaign and WhatsApp launches depend on account access and any required platform approvals.",
-        "strategicFocus": "Check what the customer sees, where an inquiry goes, and how your team takes over.",
-        "deliverables": [
-            {
-                "text": "Mobile layout and inquiry flow checks",
-                "badge": "Testing"
-            },
-            {
-                "text": "Tracking checks where included",
-                "badge": "Analytics"
-            },
-            {
-                "text": "Automated reply and team handover checks",
-                "badge": "WhatsApp"
-            },
-            {
-                "text": "Lead routing checks in your selected tools",
-                "badge": "Lead Flow"
-            }
-        ],
-        "techUsed": [
-            "Mobile Testing",
-            "Tracking Tools",
-            "WhatsApp Business API",
-            "CRM or Sheets"
-        ],
-        "themeColor": "#0369A1",
-        "kpiHighlight": "Connected Steps",
-        "kpiLabel": "Test the path from visit to follow-up"
-    },
-    {
-        "stepNumber": "04",
-        "duration": "Launch & Handover",
-        "title": "Launch With a Clear Next Step",
-        "tagline": "Help Your Team Use What We Build",
-        "icon": "04",
-        "shortDesc": "We review the setup with you, share the agreed handover materials, and discuss what to monitor after launch. Ongoing support is defined in your project plan.",
-        "strategicFocus": "Give your team the information and access needed to manage the agreed setup.",
-        "deliverables": [
-            {
-                "text": "Launch review and agreed final checks",
-                "badge": "Launch"
-            },
-            {
-                "text": "Account access and source file handover as agreed",
-                "badge": "Handover"
-            },
-            {
-                "text": "Walkthrough for your team",
-                "badge": "Guidance"
-            },
-            {
-                "text": "Reporting and support plan where included",
-                "badge": "Next Steps"
-            }
-        ],
-        "techUsed": [
-            "Team Walkthrough",
-            "Project Notes",
-            "Analytics Review"
-        ],
-        "themeColor": "#047857",
-        "kpiHighlight": "Ready to Use",
-        "kpiLabel": "Handover and support agreed in advance"
-    }
-]);
+  public steps = signal<readonly ProcessStep[]>(PROCESS_STEPS);
 
-  public currentStep = signal<BlueprintStep | null>(null);
+  public currentStep = signal<ProcessStep | null>(null);
 
   constructor() {
     this.currentStep.set(this.steps()[0]);

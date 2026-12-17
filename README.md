@@ -1,6 +1,6 @@
-# MetaVex Digital
+# YourGrowth
 
-Angular 21 website for **https://metavex.digital**. Official phone and WhatsApp: **+91 9026231351**.
+Angular 21 website for **https://yourgrowth.digital**. Official phone and WhatsApp: **+91 9026231351**.
 
 ## Run locally
 
@@ -21,7 +21,7 @@ pnpm run check
 
 This runs Angular and Node syntax checks, 17 Node regression tests, the production build, and checks against the generated page HTML. `pnpm test` runs the regression tests alone. There is no configured Vitest or browser end-to-end runner.
 
-The build prerenders seventeen public routes, including five service pages under `/services/`, an About page and three guides under `/guides/`, into `dist/metavex/browser`. Page content is present without JavaScript; forms and interactive tools require it. `vercel.json` serves each page's HTML and keeps `/api/leads` available as a Node function.
+The build prerenders seventeen public routes, including five service pages under `/services/`, an About page and three guides under `/guides/`, into `dist/yourgrowth/browser`. Page content is present without JavaScript; forms and interactive tools require it. `vercel.json` serves each page's HTML and keeps `/api/leads` available as a Node function.
 
 ## Operations
 

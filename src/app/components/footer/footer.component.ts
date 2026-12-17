@@ -39,7 +39,7 @@ import { PROFILES } from '../../site.config';
 
             <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0">
               <a
-                href="https://wa.me/919026231351?text=Hi%20MetaVex%20Team%2C%20I%20want%20to%20grow%20my%20business%20online.%20Can%20we%20connect%3F"
+                href="https://wa.me/919026231351?text=Hi%20YourGrowth%20Team%2C%20I%20want%20to%20grow%20my%20business%20online.%20Can%20we%20connect%3F"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold text-xs sm:text-sm tracking-wide shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 group">
@@ -90,20 +90,15 @@ import { PROFILES } from '../../site.config';
           <!-- Brand & Mission (Span 4) -->
           <div class="lg:col-span-4">
             <a routerLink="/" class="inline-flex items-center gap-3 mb-3 group">
-              <div class="w-9 h-9 rounded-xl overflow-hidden shadow-xs ring-1 ring-slate-200 shrink-0">
-                <img src="logo-72.png" alt="MetaVex Digital Logo" width="36" height="36" loading="lazy" decoding="async" class="w-full h-full object-cover">
-              </div>
-              <div class="flex items-center gap-1.5">
-                <span class="font-heading font-black text-xl text-slate-900 tracking-wider">METAVEX </span>
-                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sunset-rose/10 text-sunset-rose border border-sunset-rose/30 uppercase font-bold">DIGITAL</span>
-              </div>
+              <img src="logo-72.png" alt="YourGrowth Logo" width="42" height="36" loading="lazy" decoding="async" class="h-9 w-auto shrink-0 object-contain">
+              <span class="font-heading font-black text-xl text-slate-900 tracking-tight">YourGrowth</span>
             </a>
 
             <!-- Search engines often quote this sentence for brand and domain searches; keep it a plain definition. -->
             <p class="text-sm text-slate-600 leading-relaxed mb-2 max-w-sm">
-              MetaVex Digital (metavex.digital) is an Indian digital services startup that builds websites, runs Facebook and Instagram ads, and automates WhatsApp follow-ups for growing businesses across India.
+              YourGrowth (yourgrowth.digital) is an Indian digital services startup that builds websites, runs Facebook and Instagram ads, and automates WhatsApp follow-ups for growing businesses across India.
             </p>
-            <a routerLink="/about" class="inline-block text-xs font-semibold text-electric-violet underline underline-offset-4 mb-4">About MetaVex Digital →</a>
+            <a routerLink="/about" class="inline-block text-xs font-semibold text-electric-violet underline underline-offset-4 mb-4">About YourGrowth →</a>
 
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-mono text-emerald-800 font-semibold">
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
@@ -113,7 +108,7 @@ import { PROFILES } from '../../site.config';
 
           <!-- Services Links (Span 3) -->
           <div class="lg:col-span-3">
-            <h5 class="text-xs font-mono uppercase tracking-widest text-slate-900 mb-4 font-bold">Services & Benefits</h5>
+            <h3 class="text-xs font-mono uppercase tracking-widest text-slate-900 mb-4 font-bold">Services & Benefits</h3>
             <ul class="space-y-2.5 text-xs text-slate-600 font-medium">
               <li><a routerLink="/services/website-development" class="hover:text-sunset-rose transition-colors flex items-center gap-1.5"><span>›</span> Website Development</a></li>
               <li><a routerLink="/services/meta-ads" class="hover:text-sunset-rose transition-colors flex items-center gap-1.5"><span>›</span> Facebook & Instagram Ads</a></li>
@@ -125,7 +120,7 @@ import { PROFILES } from '../../site.config';
 
           <!-- Explore Navigation (Span 2) -->
           <div class="lg:col-span-2">
-            <h5 class="text-xs font-mono uppercase tracking-widest text-slate-900 mb-4 font-bold">Explore</h5>
+            <h3 class="text-xs font-mono uppercase tracking-widest text-slate-900 mb-4 font-bold">Explore</h3>
             <ul class="space-y-2.5 text-xs text-slate-600 font-medium">
               <li><a routerLink="/" class="hover:text-sunset-rose transition-colors">Home</a></li>
               <li><a routerLink="/services" class="hover:text-sunset-rose transition-colors">Services</a></li>
@@ -134,14 +129,14 @@ import { PROFILES } from '../../site.config';
               <li><a routerLink="/case-studies" class="hover:text-sunset-rose transition-colors">Use Cases</a></li>
               <li><a routerLink="/process" class="hover:text-sunset-rose transition-colors">Our Process</a></li>
               <li><a routerLink="/guides" class="hover:text-sunset-rose transition-colors">Guides</a></li>
-              <li><a routerLink="/about" class="hover:text-sunset-rose transition-colors">About MetaVex</a></li>
+              <li><a routerLink="/about" class="hover:text-sunset-rose transition-colors">About YourGrowth</a></li>
               <li><a routerLink="/contact" class="hover:text-sunset-rose transition-colors">Contact Us</a></li>
             </ul>
           </div>
 
           <!-- Direct Contact (Span 3) - NO ADDRESS, STRICTLY PHONE & EMAIL -->
           <div class="lg:col-span-3">
-            <h5 class="text-xs font-mono uppercase tracking-widest text-slate-900 mb-4 font-bold">Direct Contact</h5>
+            <h3 class="text-xs font-mono uppercase tracking-widest text-slate-900 mb-4 font-bold">Direct Contact</h3>
 
             <div class="space-y-3">
               <!-- Phone / WhatsApp Card -->
@@ -161,7 +156,7 @@ import { PROFILES } from '../../site.config';
 
               <!-- Email Card -->
               <a
-                href="mailto:metavexdigital@gmail.com"
+                href="mailto:yourgrowthdigitally@gmail.com"
                 class="p-3 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-sunset-rose/50 hover:shadow-md transition-all flex items-center gap-3 group">
                 <div class="w-9 h-9 rounded-xl bg-rose-50 text-sunset-rose flex items-center justify-center text-sm font-bold shrink-0 group-hover:scale-105 transition-transform">
                   ✉️
@@ -169,7 +164,7 @@ import { PROFILES } from '../../site.config';
                 <div>
                   <span class="text-[10px] font-mono uppercase text-slate-500 font-semibold block">Email Us</span>
                   <span class="text-xs sm:text-sm font-heading font-bold text-slate-900 group-hover:text-sunset-rose transition-colors break-all">
-                    metavexdigital&#64;gmail.com
+                    yourgrowthdigitally&#64;gmail.com
                   </span>
                 </div>
               </a>
@@ -177,7 +172,7 @@ import { PROFILES } from '../../site.config';
               <!-- Quick WhatsApp CTA Link -->
               <div class="pt-1">
                 <a
-                  href="https://wa.me/919026231351?text=Hello%20MetaVex%20Team%2C%20I%20am%20interested%20in%20your%20services."
+                  href="https://wa.me/919026231351?text=Hello%20YourGrowth%20Team%2C%20I%20am%20interested%20in%20your%20services."
                   target="_blank"
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-700 hover:text-emerald-800 transition-colors">
@@ -186,17 +181,19 @@ import { PROFILES } from '../../site.config';
                 </a>
               </div>
 
-              <div class="flex flex-wrap gap-x-4 gap-y-2">
-                @for (profile of profiles; track profile.url) {
-                  <a
-                    [href]="profile.url"
-                    target="_blank"
-                    rel="me noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-slate-600 hover:text-slate-900 transition-colors">
-                    <span>MetaVex Digital on {{ profile.name }} ↗</span>
-                  </a>
-                }
-              </div>
+              @if (profiles.length) {
+                <div class="flex flex-wrap gap-x-4 gap-y-2">
+                  @for (profile of profiles; track profile.url) {
+                    <a
+                      [href]="profile.url"
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-slate-600 hover:text-slate-900 transition-colors">
+                      <span>YourGrowth on {{ profile.name }} ↗</span>
+                    </a>
+                  }
+                </div>
+              }
 
             </div>
           </div>
@@ -205,13 +202,13 @@ import { PROFILES } from '../../site.config';
 
         <!-- Bottom Bar -->
         <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
-          <p>© {{ currentYear }} MetaVex Digital (metavex.digital). All Rights Reserved.</p>
+          <p>© {{ currentYear }} YourGrowth (yourgrowth.digital). All Rights Reserved.</p>
           <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 text-slate-600">
-            <a href="mailto:metavexdigital@gmail.com?subject=Privacy%20query" class="hover:text-slate-900">Privacy Questions</a>
+            <a href="mailto:yourgrowthdigitally@gmail.com?subject=Privacy%20query" class="hover:text-slate-900">Privacy Questions</a>
             <span>•</span>
             <a routerLink="/contact" class="hover:text-slate-900">Discuss Project Terms</a>
             <span>•</span>
-            <a href="mailto:metavexdigital@gmail.com" class="hover:text-slate-900">Contact Support</a>
+            <a href="mailto:yourgrowthdigitally@gmail.com" class="hover:text-slate-900">Contact Support</a>
           </div>
         </div>
 

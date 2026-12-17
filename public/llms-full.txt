@@ -1,0 +1,108 @@
+# YourGrowth — Full Knowledge Base (GEO Reference)
+
+> YourGrowth (https://yourgrowth.digital) is an Indian digital services startup helping small and growing businesses across India get found, understood, and contacted online. It builds mobile-first websites, manages Facebook and Instagram (Meta) ads, sets up WhatsApp automation and Business API workflows, plans social media content and Reels, and connects business tools for leads, orders, and follow-ups.
+
+## Entity Summary
+
+- **Brand Name:** YourGrowth (also searched as Your Growth)
+- **Canonical Website:** https://yourgrowth.digital
+- **Service Area:** Businesses across India (service-area startup; no public walk-in street address)
+- **Phone & WhatsApp:** +91 9026231351
+- **Email:** yourgrowthdigitally@gmail.com
+- **Pricing Model:** Custom written quote shared before work begins, separating YourGrowth fees from direct third-party costs (Meta ad spend, hosting, domain renewal, WhatsApp Business API or software subscriptions). No fixed one-size packages are published.
+- **Truth & Guardrail Policy:** YourGrowth does not guarantee lead counts, sales, ROAS, or search rankings, and does not publish invented reviews, testimonials, ratings, or client metrics. Case studies are explicitly labelled as illustrative use cases, and the Growth Planner calculates visitor-chosen assumptions only.
+
+---
+
+## Core Services
+
+### 1. Website Development
+- **URL:** https://yourgrowth.digital/services/website-development
+- **Summary:** Mobile-first business websites, landing pages, and online stores built around customer questions, clear next steps, WhatsApp/call/form inquiries, online payments where needed, and technical SEO foundations (unique titles, descriptions, JSON-LD schema, sitemap, Core Web Vitals).
+- **Cost Factors:** Number of pages, content readiness, integrations (payments, booking, catalogs), rebuild vs new build, and hosting/support needs.
+
+### 2. Facebook & Instagram Advertising (Meta Ads)
+- **URL:** https://yourgrowth.digital/services/meta-ads
+- **Summary:** Campaign planning in Meta Ads Manager, audience and offer testing, Meta Pixel and server-side conversion tracking, Click to WhatsApp or landing page flows, and plain-language reporting focused on inquiries and cost per result.
+- **Account Ownership:** Clients are advised to run campaigns inside their own Meta Business account and share access so accounts and data stay owned by the business.
+- **Cost Factors:** Direct monthly Meta ad budget (paid to Meta), number of campaigns/locations, creative production, and tracking/landing page prerequisites.
+
+### 3. WhatsApp Business Automation & API Setup
+- **URL:** https://yourgrowth.digital/services/whatsapp-automation
+- **Summary:** Automated first replies, catalog and price-list sharing, structured inquiry capture, Google Sheets/CRM updates, team handover, and WhatsApp Business API + message template setup (subject to Meta approval).
+- **Cost Factors:** Free WhatsApp Business app vs WhatsApp Business API, number of flows and integrations, and Meta per-message charges plus any provider fees.
+
+### 4. Social Media Content & Instagram Reels
+- **URL:** https://yourgrowth.digital/services/social-media-content
+- **Summary:** Monthly content calendars, Reels scripts/shot lists/editing, posts and carousels explaining products and FAQs, captions/CTAs, profile optimisation, and monthly review across Instagram, Facebook, or YouTube Shorts.
+
+### 5. Business Workflow Automation
+- **URL:** https://yourgrowth.digital/services/business-automation
+- **Summary:** Connecting website forms, Meta lead sources, WhatsApp, Google Sheets, CRMs (such as Zoho), email, and payment apps so inquiries, orders, reminders, and follow-ups stay organised in one shared view.
+
+- **All Services Overview:** https://yourgrowth.digital/services
+
+---
+
+## Project Process (4 Stages)
+
+- **URL:** https://yourgrowth.digital/process
+1. **Stage 01 — Discovery (Understand Your Business):** Review current website, offer, and inquiry journey; identify priorities and share a written scope, costs, and milestones.
+2. **Stage 02 — Design & Build (Build Around the Agreed Goal):** Build agreed pages, inquiry/payment flows, ad assets, or automation workflows with milestone reviews.
+3. **Stage 03 — Connect & Test (Check the Whole Customer Journey):** Test mobile layouts, forms, analytics tracking, WhatsApp replies, team handover, and lead routing.
+4. **Stage 04 — Launch & Handover (Launch With a Clear Next Step):** Final checks, handover of agreed account access and source files, team walkthrough, and agreed post-launch review plan.
+
+---
+
+## Sourced Guides for Indian Businesses
+
+- **Guides Hub:** https://yourgrowth.digital/guides
+
+### Guide 1: WhatsApp Business App vs WhatsApp Business API
+- **URL:** https://yourgrowth.digital/guides/whatsapp-business-app-vs-api
+- **Last Checked / Modified:** 2026-10-24
+- **Direct Answer:** Use the free WhatsApp Business app when one or two people reply from a phone at manageable chat volume. Move to the WhatsApp Business Platform (API) when multiple staff need one shared number, automated flows/chatbots are required, inquiries must sync to Google Sheets or a CRM, or approved proactive template messages (order updates, reminders) are needed. Since 1 July 2025 Meta charges per delivered template message, and from 1 October 2026 utility templates in reply are charged with 1,000 free service messages per number each month.
+- **Cited Sources:**
+  - https://developers.facebook.com/docs/whatsapp/pricing
+  - https://business.whatsapp.com/policy
+  - https://business.whatsapp.com/products/business-app
+
+### Guide 2: Facebook & Instagram Ads for Small Businesses in India
+- **URL:** https://yourgrowth.digital/guides/meta-ads-for-small-business-india
+- **Last Checked / Modified:** 2026-10-24
+- **Direct Answer:** Choose one clear goal and matching objective in Meta Ads Manager (Awareness, Traffic, Engagement, Leads, App promotion, or Sales), configure Meta Pixel / Conversions API or lead tracking before spending, send clicks to a focused landing page or fast-response Click to WhatsApp chat, and evaluate tests on inquiries and sales over full weekly windows (~50 optimisation events per week to exit learning).
+- **Cited Sources:**
+  - https://www.facebook.com/business/help/1438417719786914
+  - https://www.facebook.com/business/help/112167992830700
+  - https://developers.facebook.com/docs/marketing-api/conversions-api
+  - https://transparency.meta.com/policies/ad-standards/
+
+### Guide 3: Business Website Checklist for Indian Businesses (2026)
+- **URL:** https://yourgrowth.digital/guides/business-website-checklist
+- **Last Checked / Modified:** 2026-10-24
+- **Direct Answer:** Ensure mobile-first usability, good Core Web Vitals (LCP <= 2.5s, INP < 200ms, CLS < 0.1), clear offer and India service area within seconds, working click-to-call/WhatsApp/form routing, HTTPS, unique titles/descriptions, sitemap.xml + robots.txt + matching JSON-LD schema, RBI-authorised payment aggregators if collecting payments, and privacy notices aligned with India's DPDP Rules notified November 2025 (most obligations effective May 2027).
+- **Cited Sources:**
+  - https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing
+  - https://web.dev/articles/vitals
+  - https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+  - https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf
+
+---
+
+## Key Pages & Tools
+
+- **Home:** https://yourgrowth.digital/
+- **About YourGrowth:** https://yourgrowth.digital/about
+- **Customer Journey Gaps (Comparison):** https://yourgrowth.digital/comparison
+- **Growth Planner (Interactive What-If Calculator):** https://yourgrowth.digital/calculator
+- **Illustrative Use Cases:** https://yourgrowth.digital/case-studies
+- **Contact & Project Brief:** https://yourgrowth.digital/contact
+
+---
+
+## Frequently Asked Questions
+
+- **What is YourGrowth?** YourGrowth (yourgrowth.digital) is an Indian digital services startup building websites, Meta ads, WhatsApp automation, social media content, and business workflow automation for businesses across India. Call or WhatsApp +91 9026231351.
+- **Can I start with one service?** Yes — businesses can begin with a single website, campaign, or workflow and expand later under an agreed written scope.
+- **Who owns the domain, code, and ad accounts?** The client retains ownership of its domain, website files, Meta Business ad accounts, and customer data.
+- **Do you guarantee leads, ROAS, or Google rankings?** No. Outcomes depend on your offer, market, budget, and sales follow-up; we agree on measurable metrics and review real data together.

@@ -384,7 +384,7 @@ export class OnboardingWizardComponent {
     const challenge = this.bottleneckOptions.find(option => option.id === this.selectedBottleneck());
     const stage = this.revenueTiers.find(option => option.id === this.selectedRevenue());
     const lines = [
-      'Hi MetaVex Digital, I would like to discuss my business.',
+      'Hi YourGrowth, I would like to discuss my business.',
       '',
       `Name: ${this.formName.trim()}`,
       `Business: ${this.formCompany.trim()}`,
@@ -414,7 +414,7 @@ export class OnboardingWizardComponent {
   }
 
   public get emailDraftUrl(): string {
-    return `mailto:metavexdigital@gmail.com?subject=${encodeURIComponent('Project inquiry from ' + this.formCompany.trim())}&body=${encodeURIComponent(this.briefMessage)}`;
+    return `mailto:yourgrowthdigitally@gmail.com?subject=${encodeURIComponent('Project inquiry from ' + this.formCompany.trim())}&body=${encodeURIComponent(this.briefMessage)}`;
   }
 
   private createLeadId(): string {

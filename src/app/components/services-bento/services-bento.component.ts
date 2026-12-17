@@ -199,7 +199,7 @@ import { RouterLink } from '@angular/router';
               <!-- Node 1 -->
               <div class="p-3 sm:p-3.5 rounded-xl bg-white border border-slate-200 shadow-xs hover:border-sky-400 transition-colors text-center">
                 <span class="inline-block p-1.5 sm:p-2 rounded-lg bg-sky-50 text-sky-600 mb-1 sm:mb-2 text-base">📥</span>
-                <h5 class="font-heading text-[11px] sm:text-xs font-bold text-slate-900">New Inquiry</h5>
+                <h4 class="font-heading text-[11px] sm:text-xs font-bold text-slate-900">New Inquiry</h4>
                 <p class="text-[9px] sm:text-[10px] font-mono text-slate-500 mt-0.5">Ad or Website</p>
                 <span class="mt-1.5 inline-block text-[9px] font-mono px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-semibold">Capture Details</span>
               </div>
@@ -207,7 +207,7 @@ import { RouterLink } from '@angular/router';
               <!-- Node 2 -->
               <div class="p-3 sm:p-3.5 rounded-xl bg-white border border-sunset-rose/30 shadow-xs hover:border-sunset-rose transition-colors text-center relative">
                 <span class="inline-block p-1.5 sm:p-2 rounded-lg bg-rose-50 text-sunset-rose mb-1 sm:mb-2 text-base">💬</span>
-                <h5 class="font-heading text-[11px] sm:text-xs font-bold text-slate-900">WhatsApp Bot</h5>
+                <h4 class="font-heading text-[11px] sm:text-xs font-bold text-slate-900">WhatsApp Bot</h4>
                 <p class="text-[9px] sm:text-[10px] font-mono text-slate-500 mt-0.5">Sends Catalog</p>
                 <span class="mt-1.5 inline-block text-[9px] font-mono px-1.5 py-0.5 rounded bg-rose-100 text-sunset-rose font-semibold">Planned Replies</span>
               </div>
@@ -215,7 +215,7 @@ import { RouterLink } from '@angular/router';
               <!-- Node 3 -->
               <div class="p-3 sm:p-3.5 rounded-xl bg-white border border-purple-200 shadow-xs hover:border-electric-violet transition-colors text-center">
                 <span class="inline-block p-1.5 sm:p-2 rounded-lg bg-purple-50 text-electric-violet mb-1 sm:mb-2 text-base">📊</span>
-                <h5 class="font-heading text-[11px] sm:text-xs font-bold text-slate-900">Sheets Sync</h5>
+                <h4 class="font-heading text-[11px] sm:text-xs font-bold text-slate-900">Sheets Sync</h4>
                 <p class="text-[9px] sm:text-[10px] font-mono text-slate-500 mt-0.5">Zoho / Sheets</p>
                 <span class="mt-1.5 inline-block text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-100 text-electric-violet font-semibold">Less Copy-Paste</span>
               </div>
@@ -223,7 +223,7 @@ import { RouterLink } from '@angular/router';
               <!-- Node 4 -->
               <div class="p-3 sm:p-3.5 rounded-xl bg-white border border-slate-200 shadow-xs hover:border-slate-400 transition-colors text-center">
                 <span class="inline-block p-1.5 sm:p-2 rounded-lg bg-slate-100 text-slate-700 mb-1 sm:mb-2 text-base">🔔</span>
-                <h5 class="font-heading text-[11px] sm:text-xs font-bold text-slate-900">Follow-up</h5>
+                <h4 class="font-heading text-[11px] sm:text-xs font-bold text-slate-900">Follow-up</h4>
                 <p class="text-[9px] sm:text-[10px] font-mono text-slate-500 mt-0.5">Auto Reminders</p>
                 <span class="mt-1.5 inline-block text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Stay on Track</span>
               </div>
@@ -297,9 +297,9 @@ import { RouterLink } from '@angular/router';
                 <span class="px-2.5 py-0.5 rounded-full bg-sunset-rose/10 border border-sunset-rose/25 text-sunset-rose text-[10px] font-mono font-bold uppercase">Service 05</span>
                 <span class="text-slate-500 text-xs font-mono font-semibold">Simpler Daily Operations</span>
               </div>
-              <h4 class="font-heading text-lg sm:text-2xl font-bold text-slate-900 mb-2">
+              <h3 class="font-heading text-lg sm:text-2xl font-bold text-slate-900 mb-2">
                 <a routerLink="/services/business-automation" class="hover:text-sunset-rose transition-colors">Keep Leads, Orders & Follow-Ups Together</a>
-              </h4>
+              </h3>
               <p class="text-slate-600 text-sm leading-relaxed mb-3">
                 <strong class="text-slate-800">How We Help:</strong> When customer details are scattered across chats and spreadsheets, follow-ups get harder. We can connect your tools and organise lead, order, or payment information in one shared view.
               </p>

@@ -1,6 +1,7 @@
 import { Component, Output, EventEmitter } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BlueprintComponent } from '../../components/blueprint/blueprint.component';
+import { PAGE_FAQS } from '../../content/aeo-geo.data';
 
 @Component({
   selector: 'app-process-page',
@@ -13,11 +14,11 @@ import { BlueprintComponent } from '../../components/blueprint/blueprint.compone
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-12 text-center">
 
         <!-- Breadcrumb -->
-        <div class="flex items-center justify-center gap-2 mb-3">
+        <nav aria-label="Breadcrumb" class="flex items-center justify-center gap-2 mb-3">
           <a routerLink="/" class="text-xs font-mono text-slate-500 hover:text-slate-900">Home</a>
-          <span class="text-xs font-mono text-slate-400">/</span>
-          <span class="text-xs font-mono text-sunset-rose font-bold uppercase">Working Process</span>
-        </div>
+          <span class="text-xs font-mono text-slate-400" aria-hidden="true">/</span>
+          <span class="text-xs font-mono text-sunset-rose font-bold uppercase" aria-current="page">Working Process</span>
+        </nav>
 
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sunset-rose/10 border border-sunset-rose/25 text-sunset-rose text-xs font-mono font-bold uppercase tracking-wider mb-4">
           <span class="w-2 h-2 rounded-full bg-sunset-rose animate-ping"></span>
@@ -69,7 +70,7 @@ import { BlueprintComponent } from '../../components/blueprint/blueprint.compone
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             <div class="p-4 sm:p-5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200">
               <span class="text-2xl mb-2 block">📱</span>
-              <h4 class="font-heading font-bold text-sm sm:text-base text-slate-900 mb-1">An Agreed Contact Channel</h4>
+              <h3 class="font-heading font-bold text-sm sm:text-base text-slate-900 mb-1">An Agreed Contact Channel</h3>
               <p class="text-xs text-slate-600 leading-relaxed font-mono">
                 Agree on a contact person and channel at the start, so you know where to ask questions and share feedback.
               </p>
@@ -77,7 +78,7 @@ import { BlueprintComponent } from '../../components/blueprint/blueprint.compone
 
             <div class="p-4 sm:p-5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200">
               <span class="text-2xl mb-2 block">📊</span>
-              <h4 class="font-heading font-bold text-sm sm:text-base text-slate-900 mb-1">Progress You Can Review</h4>
+              <h3 class="font-heading font-bold text-sm sm:text-base text-slate-900 mb-1">Progress You Can Review</h3>
               <p class="text-xs text-slate-600 leading-relaxed font-mono">
                 Your project plan sets the update schedule. Review the work, discuss open questions, and agree on the next milestone.
               </p>
@@ -85,7 +86,7 @@ import { BlueprintComponent } from '../../components/blueprint/blueprint.compone
 
             <div class="p-4 sm:p-5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200">
               <span class="text-2xl mb-2 block">🔒</span>
-              <h4 class="font-heading font-bold text-sm sm:text-base text-slate-900 mb-1">Clear Access and Handover</h4>
+              <h3 class="font-heading font-bold text-sm sm:text-base text-slate-900 mb-1">Clear Access and Handover</h3>
               <p class="text-xs text-slate-600 leading-relaxed font-mono">
                 We agree on account access, source files, third-party tools, and handover details in your proposal before work begins.
               </p>
@@ -95,11 +96,25 @@ import { BlueprintComponent } from '../../components/blueprint/blueprint.compone
         </div>
       </section>
 
+      <!-- Process FAQs (mirrored in FAQPage schema) -->
+      <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="font-heading text-xl sm:text-3xl font-extrabold text-slate-900 text-center mb-6 sm:mb-8">Process Questions</h2>
+        <div class="space-y-3">
+          @for (faq of faqs; track faq.question) {
+            <details class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+              <summary class="min-h-11 cursor-pointer font-heading text-sm sm:text-base font-bold text-slate-900 leading-relaxed py-2">{{ faq.question }}</summary>
+              <p class="pt-2 text-sm sm:text-base leading-relaxed text-slate-600">{{ faq.answer }}</p>
+            </details>
+          }
+        </div>
+      </section>
+
     </div>
   `
 })
 export class ProcessPageComponent {
   @Output() openLeadModal = new EventEmitter<void>();
+  public readonly faqs = PAGE_FAQS.process;
 
   public onOpenAudit() {
     this.openLeadModal.emit();

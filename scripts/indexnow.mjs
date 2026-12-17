@@ -2,7 +2,7 @@
 // Run after a production deploy: npm run indexnow. Google does not use IndexNow; use Search Console for Google.
 import fs from 'node:fs';
 
-const host = 'metavex.digital';
+const host = 'yourgrowth.digital';
 const [keyFile] = fs.readdirSync('public').filter(name => /^[0-9a-f]{32}\.txt$/.test(name));
 if (!keyFile) throw new Error('IndexNow key file public/<32-hex-key>.txt is missing');
 const key = keyFile.slice(0, -4);

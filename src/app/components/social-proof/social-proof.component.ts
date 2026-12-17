@@ -10,7 +10,7 @@ import { RouterLink } from '@angular/router';
       <div class="text-center max-w-2xl mx-auto mb-8">
         <span class="text-xs font-mono uppercase tracking-wider text-sunset-rose font-bold">A Startup With a Straightforward Approach</span>
         <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">A Good Project Starts With Clarity.</h2>
-        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">We are building MetaVex Digital around practical work and open conversations. Here is how we approach a new project.</p>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">We are building YourGrowth around practical work and open conversations. Here is how we approach a new project.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
         @for (item of principles; track item.title) {

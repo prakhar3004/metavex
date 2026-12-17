@@ -13,11 +13,11 @@ import { FaqComponent } from '../../components/faq/faq.component';
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-12 text-center">
 
         <!-- Breadcrumb -->
-        <div class="flex items-center justify-center gap-2 mb-3">
+        <nav aria-label="Breadcrumb" class="flex items-center justify-center gap-2 mb-3">
           <a routerLink="/" class="text-xs font-mono text-slate-500 hover:text-slate-900">Home</a>
-          <span class="text-xs font-mono text-slate-400">/</span>
-          <span class="text-xs font-mono text-sunset-rose font-bold uppercase">Contact</span>
-        </div>
+          <span class="text-xs font-mono text-slate-400" aria-hidden="true">/</span>
+          <span class="text-xs font-mono text-sunset-rose font-bold uppercase" aria-current="page">Contact</span>
+        </nav>
 
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sunset-rose/10 border border-sunset-rose/25 text-sunset-rose text-xs font-mono font-bold uppercase tracking-wider mb-4">
           <span class="w-2 h-2 rounded-full bg-sunset-rose animate-ping"></span>
@@ -61,7 +61,7 @@ import { FaqComponent } from '../../components/faq/faq.component';
               </p>
 
               <a
-                href="https://wa.me/919026231351?text=Hi%20MetaVex%20Digital%2C%20I%20would%20like%20to%20discuss%20my%20business%20and%20project."
+                href="https://wa.me/919026231351?text=Hi%20YourGrowth%2C%20I%20would%20like%20to%20discuss%20my%20business%20and%20project."
                 target="_blank"
                 rel="noopener noreferrer"
                 class="w-full py-3.5 px-4 sm:px-6 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-heading font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2.5 sm:gap-3 shadow-md hover:scale-[1.02] transition-all">
@@ -74,8 +74,8 @@ import { FaqComponent } from '../../components/faq/faq.component';
             <div class="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-4 sm:space-y-5">
               <div>
                 <span class="text-[10px] sm:text-xs font-mono text-slate-500 uppercase tracking-wider font-bold">Direct Email</span>
-                <a href="mailto:metavexdigital@gmail.com" class="block font-heading font-extrabold text-base sm:text-lg text-slate-900 mt-1 break-all">
-                  metavexdigital&#64;gmail.com
+                <a href="mailto:yourgrowthdigitally@gmail.com" class="block font-heading font-extrabold text-base sm:text-lg text-slate-900 mt-1 break-all">
+                  yourgrowthdigitally&#64;gmail.com
                 </a>
                 <p class="text-xs font-mono text-slate-500 mt-0.5">Share your requirements by email</p>
               </div>
@@ -114,7 +114,7 @@ import { FaqComponent } from '../../components/faq/faq.component';
             <!-- Launch Audit Wizard Button -->
             <div class="p-4 sm:p-6 rounded-2xl bg-gradient-to-r from-sunset-rose/10 via-electric-violet/10 to-cyber-cyan/10 border border-sunset-rose/25 text-center my-5 sm:my-6">
               <span class="text-2xl sm:text-3xl block mb-2 sm:mb-3">🚀</span>
-              <h4 class="font-heading font-bold text-sm sm:text-base text-slate-900 mb-1">Prepare a Short Project Brief</h4>
+              <h3 class="font-heading font-bold text-sm sm:text-base text-slate-900 mb-1">Prepare a Short Project Brief</h3>
               <p class="text-sm text-slate-600 mb-4 max-w-md mx-auto">
                 Answer a few questions, add your contact details, and review your request before sending it to our team.
               </p>

@@ -13,11 +13,11 @@ import { BeforeAfterComponent } from '../../components/before-after/before-after
       <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 mb-8 sm:mb-12 text-center">
 
         <!-- Breadcrumb -->
-        <div class="flex items-center justify-center gap-2 mb-3">
+        <nav aria-label="Breadcrumb" class="flex items-center justify-center gap-2 mb-3">
           <a routerLink="/" class="text-xs font-mono text-slate-500 hover:text-slate-900">Home</a>
-          <span class="text-xs font-mono text-slate-400">/</span>
-          <span class="text-xs font-mono text-sunset-rose font-bold uppercase">Comparison</span>
-        </div>
+          <span class="text-xs font-mono text-slate-400" aria-hidden="true">/</span>
+          <span class="text-xs font-mono text-sunset-rose font-bold uppercase" aria-current="page">Comparison</span>
+        </nav>
 
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sunset-rose/10 border border-sunset-rose/25 text-sunset-rose text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider mb-4">
           <span class="w-2 h-2 rounded-full bg-sunset-rose animate-ping"></span>
@@ -70,7 +70,7 @@ import { BeforeAfterComponent } from '../../components/before-after/before-after
 
             <div class="p-5 rounded-2xl bg-red-50/60 border border-red-200">
               <span class="text-xs font-mono font-bold text-red-700 uppercase">1. A Difficult Mobile Experience</span>
-              <h4 class="font-heading font-bold text-base text-slate-900 mt-2 mb-1.5">The Click Arrives. The Page Gets in the Way.</h4>
+              <h3 class="font-heading font-bold text-base text-slate-900 mt-2 mb-1.5">The Click Arrives. The Page Gets in the Way.</h3>
               <p class="text-sm text-slate-600 leading-relaxed">
                 If your page is slow, hard to read, or unclear about what to do next, visitors may leave. We focus on mobile usability, clear offers, and an easy way to contact you.
               </p>
@@ -78,7 +78,7 @@ import { BeforeAfterComponent } from '../../components/before-after/before-after
 
             <div class="p-5 rounded-2xl bg-red-50/60 border border-red-200">
               <span class="text-xs font-mono font-bold text-red-700 uppercase">2. Ads Without a Clear Goal</span>
-              <h4 class="font-heading font-bold text-base text-slate-900 mt-2 mb-1.5">Activity Is Easy to See. Business Value Needs Tracking.</h4>
+              <h3 class="font-heading font-bold text-base text-slate-900 mt-2 mb-1.5">Activity Is Easy to See. Business Value Needs Tracking.</h3>
               <p class="text-sm text-slate-600 leading-relaxed">
                 An ad needs a goal that matches your business. We plan the audience, message, and next step, then set up suitable tracking to help you assess inquiries or sales.
               </p>
@@ -86,7 +86,7 @@ import { BeforeAfterComponent } from '../../components/before-after/before-after
 
             <div class="p-5 rounded-2xl bg-red-50/60 border border-red-200">
               <span class="text-xs font-mono font-bold text-red-700 uppercase">3. Inquiries Waiting for a Reply</span>
-              <h4 class="font-heading font-bold text-base text-slate-900 mt-2 mb-1.5">Interest Needs a Clear Next Step.</h4>
+              <h3 class="font-heading font-bold text-base text-slate-900 mt-2 mb-1.5">Interest Needs a Clear Next Step.</h3>
               <p class="text-sm text-slate-600 leading-relaxed">
                 When messages arrive during a busy day, follow-ups can slip. Automated acknowledgements and inquiry details can help your team pick up the conversation with context.
               </p>
@@ -94,7 +94,7 @@ import { BeforeAfterComponent } from '../../components/before-after/before-after
 
             <div class="p-5 rounded-2xl bg-red-50/60 border border-red-200">
               <span class="text-xs font-mono font-bold text-red-700 uppercase">4. Scattered Customer Information</span>
-              <h4 class="font-heading font-bold text-base text-slate-900 mt-2 mb-1.5">Less Searching. More Time for the Conversation.</h4>
+              <h3 class="font-heading font-bold text-base text-slate-900 mt-2 mb-1.5">Less Searching. More Time for the Conversation.</h3>
               <p class="text-sm text-slate-600 leading-relaxed">
                 If inquiries live across chats, notebooks, and spreadsheets, it is hard to see who needs a reply. A shared lead list and follow-up reminders can make the work easier to manage.
               </p>

@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "metavex": {
+    "yourgrowth": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -85,10 +85,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "metavex:build:production"
+              "buildTarget": "yourgrowth:build:production"
             },
             "development": {
-              "buildTarget": "metavex:build:development"
+              "buildTarget": "yourgrowth:build:development"
             }
           },
           "defaultConfiguration": "development",

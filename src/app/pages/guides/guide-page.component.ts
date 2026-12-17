@@ -21,7 +21,7 @@ import { GUIDES } from './guides.data';
         <h1 class="font-heading text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-[1.15] mb-4">{{ guide.title }}</h1>
 
         <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-slate-500">
-          <span>By <a routerLink="/about" class="font-semibold text-slate-700 hover:text-sunset-rose">MetaVex Digital</a></span>
+          <span>By <a routerLink="/about" class="font-semibold text-slate-700 hover:text-sunset-rose">YourGrowth</a></span>
           <span aria-hidden="true">•</span>
           <span>Updated <time [attr.datetime]="guide.updated">{{ formatDate(guide.updated) }}</time></span>
           <span aria-hidden="true">•</span>
@@ -107,7 +107,7 @@ import { GUIDES } from './guides.data';
         @if (service) {
           <section class="rounded-2xl sm:rounded-3xl bg-white border border-slate-200 p-5 sm:p-7 shadow-sm mb-10 sm:mb-12">
             <p class="text-xs font-mono text-sunset-rose uppercase tracking-wider font-bold mb-1">Need Help With This?</p>
-            <h2 class="font-heading text-lg sm:text-xl font-extrabold text-slate-900 mb-2">{{ service.eyebrow }} by MetaVex Digital</h2>
+            <h2 class="font-heading text-lg sm:text-xl font-extrabold text-slate-900 mb-2">{{ service.eyebrow }} by YourGrowth</h2>
             <p class="text-sm leading-relaxed text-slate-600 mb-4">{{ service.intro }}</p>
             <div class="flex flex-col sm:flex-row gap-3">
               <a [routerLink]="'/services/' + service.slug" class="px-5 py-3 rounded-xl bg-slate-900 text-white font-heading font-bold text-xs sm:text-sm text-center hover:bg-slate-950 transition-colors">See {{ service.label }} Service →</a>

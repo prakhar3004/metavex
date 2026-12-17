@@ -10,14 +10,10 @@ import { SoundService } from '../../services/sound.service';
   template: `
     <header class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur-xl">
       <nav aria-label="Main navigation" class="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-3 py-3 sm:px-6 lg:px-8">
-        <a routerLink="/" (click)="closeMobileMenu()" aria-label="MetaVex Digital home" class="inline-flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
-          <img src="logo-72.png" alt="" width="36" height="36" class="h-9 w-9 shrink-0 rounded-xl object-cover ring-1 ring-slate-200" />
+        <a routerLink="/" (click)="closeMobileMenu()" aria-label="YourGrowth home" class="inline-flex min-w-0 shrink-0 items-center gap-2.5 sm:gap-3">
+          <img src="logo-72.png" alt="" width="42" height="36" class="h-9 w-auto shrink-0 object-contain" />
           <span class="min-w-0">
-            <span class="flex flex-wrap items-center gap-1.5">
-              <!-- Trailing space keeps "METAVEX DIGITAL" as two words in the HTML text Google reads. -->
-              <span class="font-heading text-sm font-black tracking-wide text-slate-900 sm:text-base">METAVEX </span>
-              <span class="hidden rounded border border-sunset-rose/25 bg-sunset-rose/10 px-1.5 py-0.5 font-mono text-[10px] font-bold text-sunset-rose sm:inline">DIGITAL</span>
-            </span>
+            <span class="block font-heading text-base font-black tracking-tight text-slate-900 sm:text-lg">YourGrowth</span>
             <span class="hidden font-mono text-[9px] font-semibold uppercase tracking-wide text-slate-500 md:block">Websites, Ads & Automation</span>
           </span>
         </a>
@@ -50,7 +46,7 @@ import { SoundService } from '../../services/sound.service';
       <dialog appModal (dismiss)="closeMobileMenu()" id="mobile-navigation" aria-labelledby="navigation-title" class="modal-overlay items-start px-3 pb-3 pt-6 sm:px-6">
         <div class="modal-panel w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl sm:p-6">
           <div class="mb-4 flex items-center justify-between gap-3 border-b border-slate-200 pb-3">
-            <h2 id="navigation-title" class="font-heading text-lg font-bold text-slate-900">Explore MetaVex</h2>
+            <h2 id="navigation-title" class="font-heading text-lg font-bold text-slate-900">Explore YourGrowth</h2>
             <button type="button" (click)="closeMobileMenu()" aria-label="Close navigation menu" class="h-11 w-11 shrink-0 rounded-full bg-slate-100 text-lg text-slate-700">✕</button>
           </div>
           <nav aria-label="Mobile navigation" class="flex flex-col gap-1">

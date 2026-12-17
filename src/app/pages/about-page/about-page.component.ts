@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { PAGE_FAQS } from '../../content/aeo-geo.data';
 import { PROFILES, SITE } from '../../site.config';
 import { SERVICE_PAGES } from '../service-detail/service-pages.data';
 
@@ -16,22 +17,22 @@ import { SERVICE_PAGES } from '../service-detail/service-pages.data';
           <span class="text-xs font-mono text-slate-400">/</span>
           <span class="text-xs font-mono text-sunset-rose font-bold uppercase" aria-current="page">About</span>
         </nav>
-        <h1 class="font-heading text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight mb-4">About MetaVex Digital</h1>
+        <h1 class="font-heading text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight mb-4">About YourGrowth</h1>
         <p class="max-w-3xl mx-auto text-slate-600 text-sm sm:text-lg leading-relaxed">{{ description }} We help businesses across India connect their website, marketing, and day-to-day customer follow-ups, so interested people can understand the offer and reach the team.</p>
       </div>
 
       <!-- At a glance -->
       <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-14" aria-labelledby="glance-heading">
         <div class="rounded-2xl sm:rounded-3xl bg-white border border-slate-200 p-5 sm:p-8 shadow-sm">
-          <h2 id="glance-heading" class="font-heading text-xl sm:text-2xl font-extrabold text-slate-900 mb-5">MetaVex Digital at a Glance</h2>
+          <h2 id="glance-heading" class="font-heading text-xl sm:text-2xl font-extrabold text-slate-900 mb-5">YourGrowth at a Glance</h2>
           <dl class="divide-y divide-slate-100 text-sm sm:text-base">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 py-3">
               <dt class="font-semibold text-slate-900">Name</dt>
-              <dd class="sm:col-span-2 text-slate-700">MetaVex Digital (also written Metavex Digital)</dd>
+              <dd class="sm:col-span-2 text-slate-700">YourGrowth</dd>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 py-3">
               <dt class="font-semibold text-slate-900">Website</dt>
-              <dd class="sm:col-span-2 text-slate-700">metavex.digital</dd>
+              <dd class="sm:col-span-2 text-slate-700">yourgrowth.digital</dd>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 py-3">
               <dt class="font-semibold text-slate-900">What we do</dt>
@@ -49,17 +50,19 @@ import { SERVICE_PAGES } from '../service-detail/service-pages.data';
               <dt class="font-semibold text-slate-900">Contact</dt>
               <dd class="sm:col-span-2 text-slate-700">
                 <a href="tel:+919026231351" class="font-semibold text-electric-violet underline underline-offset-4">+91 9026231351</a> (call or WhatsApp) ·
-                <a href="mailto:metavexdigital@gmail.com" class="font-semibold text-electric-violet underline underline-offset-4 break-all">metavexdigital&#64;gmail.com</a>
+                <a href="mailto:yourgrowthdigitally@gmail.com" class="font-semibold text-electric-violet underline underline-offset-4 break-all">yourgrowthdigitally&#64;gmail.com</a>
               </dd>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 py-3">
-              <dt class="font-semibold text-slate-900">Official profiles</dt>
-              <dd class="sm:col-span-2 text-slate-700 flex flex-wrap gap-x-4 gap-y-1">
-                @for (profile of profiles; track profile.url) {
-                  <a [href]="profile.url" target="_blank" rel="me noopener noreferrer" class="font-semibold text-electric-violet underline underline-offset-4">{{ profile.name }}</a>
-                }
-              </dd>
-            </div>
+            @if (profiles.length) {
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 py-3">
+                <dt class="font-semibold text-slate-900">Official profiles</dt>
+                <dd class="sm:col-span-2 text-slate-700 flex flex-wrap gap-x-4 gap-y-1">
+                  @for (profile of profiles; track profile.url) {
+                    <a [href]="profile.url" target="_blank" rel="me noopener noreferrer" class="font-semibold text-electric-violet underline underline-offset-4">{{ profile.name }}</a>
+                  }
+                </dd>
+              </div>
+            }
           </dl>
         </div>
       </section>
@@ -105,6 +108,19 @@ import { SERVICE_PAGES } from '../service-detail/service-pages.data';
         <p class="mt-5 text-center text-sm text-slate-600">Prefer to learn first? Browse our <a routerLink="/guides" class="font-semibold text-electric-violet underline underline-offset-4">guides</a>.</p>
       </section>
 
+      <!-- FAQs (mirrored in FAQPage schema) -->
+      <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-14" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="font-heading text-xl sm:text-2xl font-extrabold text-slate-900 text-center mb-5">Common Questions About YourGrowth</h2>
+        <div class="space-y-3">
+          @for (faq of faqs; track faq.question) {
+            <details class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+              <summary class="min-h-11 cursor-pointer font-heading text-sm sm:text-base font-bold text-slate-900 leading-relaxed py-2">{{ faq.question }}</summary>
+              <p class="pt-2 text-sm sm:text-base leading-relaxed text-slate-600">{{ faq.answer }}</p>
+            </details>
+          }
+        </div>
+      </section>
+
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <button type="button" (click)="onOpenAudit()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-sunset-rose via-electric-violet to-cyber-cyan text-white font-heading font-bold text-sm shadow-md hover:scale-105 active:scale-95 transition-all">Discuss My Business</button>
       </div>
@@ -117,6 +133,7 @@ export class AboutPageComponent {
   public readonly description = SITE.description;
   public readonly profiles = PROFILES;
   public readonly services = SERVICE_PAGES;
+  public readonly faqs = PAGE_FAQS.about;
   public readonly principles = [
     { title: 'Understand the Problem First', description: 'We start with how your business works and where customers get stuck, then suggest a useful starting point.' },
     { title: 'Agree on the Work', description: 'Deliverables, costs, responsibilities, and milestones are set out in a written proposal before you commit.' },

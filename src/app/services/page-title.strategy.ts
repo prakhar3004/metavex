@@ -4,8 +4,11 @@ import { Meta, Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 import { SITE } from '../site.config';
 import { FAQS } from '../components/faq/faq.data';
+import { PAGE_FAQS, PROCESS_STEPS, USE_CASES } from '../content/aeo-geo.data';
 import { SERVICE_PAGES, ServicePage } from '../pages/service-detail/service-pages.data';
 import { GUIDES, Guide } from '../pages/guides/guides.data';
+
+const SITE_UPDATED = '2026-12-17';
 
 @Injectable()
 export class PageTitleStrategy extends TitleStrategy {
@@ -14,7 +17,7 @@ export class PageTitleStrategy extends TitleStrategy {
   private readonly document = inject(DOCUMENT);
 
   override updateTitle(snapshot: RouterStateSnapshot): void {
-    const title = this.buildTitle(snapshot) ?? 'METAVEX DIGITAL';
+    const title = this.buildTitle(snapshot) ?? SITE.name;
     this.title.setTitle(title);
     let page = snapshot.root;
     while (page.firstChild) page = page.firstChild;
@@ -24,20 +27,26 @@ export class PageTitleStrategy extends TitleStrategy {
     const noindex = !!page.data['robots'];
     const service = SERVICE_PAGES.find(item => item.slug === page.data['service']);
     const guide = GUIDES.find(item => item.slug === page.data['guide']);
+    const imageUrl = SITE.url + SITE.socialImage.path;
     for (const name of ['description', 'twitter:description']) this.meta.updateTag({ name, content: description });
     for (const [property, content] of Object.entries({
       'og:description': description, 'og:title': title, 'og:url': url,
       'og:type': guide ? 'article' : 'website', 'og:site_name': SITE.name, 'og:locale': 'en_IN',
-      'og:image': SITE.url + SITE.socialImage.path, 'og:image:alt': SITE.socialImage.alt,
-      'og:image:width': String(SITE.socialImage.width), 'og:image:height': String(SITE.socialImage.height)
+      'og:image': imageUrl, 'og:image:secure_url': imageUrl, 'og:image:type': 'image/png',
+      'og:image:alt': SITE.socialImage.alt, 'og:image:width': String(SITE.socialImage.width), 'og:image:height': String(SITE.socialImage.height)
     })) this.meta.updateTag({ property, content });
-    for (const [property, date] of [['article:published_time', guide?.published], ['article:modified_time', guide?.updated]] as const) {
-      if (date) this.meta.updateTag({ property, content: date });
+    for (const [property, content] of [
+      ['article:published_time', guide?.published],
+      ['article:modified_time', guide?.updated],
+      ['article:author', guide ? SITE.name : undefined],
+      ['article:section', guide ? 'Business Guides' : undefined]
+    ] as const) {
+      if (content) this.meta.updateTag({ property, content });
       else this.meta.removeTag(`property="${property}"`);
     }
     this.meta.updateTag({ name: 'twitter:title', content: title });
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
-    this.meta.updateTag({ name: 'twitter:image', content: SITE.url + SITE.socialImage.path });
+    this.meta.updateTag({ name: 'twitter:image', content: imageUrl });
     this.meta.updateTag({ name: 'twitter:image:alt', content: SITE.socialImage.alt });
     this.meta.updateTag({ name: 'robots', content: noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' });
 
@@ -59,24 +68,38 @@ export class PageTitleStrategy extends TitleStrategy {
     if (noindex) { script?.remove(); return; }
     const organization = SITE.url + '/#organization';
     const website = SITE.url + '/#website';
+    const imageUrl = SITE.url + SITE.socialImage.path;
+    const speakableSelectors = guide
+      ? ['h1', '#short-answer-heading', '#takeaways-heading']
+      : service || path === '/about'
+        ? ['h1', '#glance-heading']
+        : path === '/' || path === '/services' || path === '/process' || path === '/contact'
+          ? ['h1', '#faq-heading']
+          : ['h1'];
     const graph: Record<string, unknown>[] = [
       {
         '@type': 'Organization', '@id': organization, name: SITE.name, alternateName: SITE.alternateNames,
         url: SITE.url + '/', description: SITE.description,
         logo: { '@type': 'ImageObject', url: SITE.url + '/logo.png', width: 512, height: 512 },
-        image: SITE.url + SITE.socialImage.path,
+        image: imageUrl,
         email: SITE.email, telephone: SITE.phone,
-        areaServed: { '@type': 'Country', name: 'India' }, knowsAbout: SERVICE_PAGES.map(item => item.name),
-        contactPoint: { '@type': 'ContactPoint', telephone: SITE.phone, email: SITE.email, contactType: 'customer enquiries', areaServed: 'IN' },
+        foundingLocation: { '@type': 'Country', name: 'India' },
+        areaServed: { '@type': 'Country', name: 'India' },
+        publishingPrinciples: SITE.url + '/about',
+        knowsAbout: SERVICE_PAGES.map(item => item.name),
+        contactPoint: { '@type': 'ContactPoint', telephone: SITE.phone, email: SITE.email, contactType: 'customer enquiries', areaServed: 'IN', availableLanguage: ['English'] },
         ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {})
       },
       {
         '@type': 'WebSite', '@id': website, url: SITE.url + '/', name: SITE.name, alternateName: SITE.alternateNames,
-        description: SITE.description, publisher: { '@id': organization }, inLanguage: SITE.language
+        description: SITE.description, publisher: { '@id': organization }, copyrightHolder: { '@id': organization }, inLanguage: SITE.language
       },
       {
         '@type': ({ '/contact': 'ContactPage', '/about': 'AboutPage', '/case-studies': 'CollectionPage', '/guides': 'CollectionPage' } as Record<string, string>)[path] ?? 'WebPage',
         '@id': url + '#webpage', url, name: title, description, inLanguage: SITE.language,
+        dateModified: guide?.updated ?? SITE_UPDATED,
+        primaryImageOfPage: { '@type': 'ImageObject', url: imageUrl, width: SITE.socialImage.width, height: SITE.socialImage.height },
+        speakable: { '@type': 'SpeakableSpecification', cssSelector: speakableSelectors },
         isPartOf: { '@id': website }, about: { '@id': organization },
         ...(path === '/about' ? { mainEntity: { '@id': organization } } : {}),
         ...(path === '/' ? {} : { breadcrumb: { '@id': url + '#breadcrumb' } })
@@ -97,21 +120,50 @@ export class PageTitleStrategy extends TitleStrategy {
       provider: { '@id': organization }, areaServed: { '@type': 'Country', name: 'India' }
     });
     if (path === '/' || path === '/services') graph.push({
-      '@type': 'OfferCatalog', '@id': url + '#services', name: 'MetaVex Digital services',
+      '@type': 'OfferCatalog', '@id': url + '#services', name: 'YourGrowth services',
       itemListElement: SERVICE_PAGES.map(item => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: item.name, provider: { '@id': organization }, url: SITE.url + '/services/' + item.slug } }))
+    });
+    if (path === '/process') graph.push({
+      '@type': 'HowTo', '@id': url + '#process', name: 'How YourGrowth plans, builds, tests, and launches projects',
+      description, inLanguage: SITE.language,
+      step: PROCESS_STEPS.map((step, index) => ({
+        '@type': 'HowToStep', position: index + 1, name: step.title, text: step.shortDesc, url: `${url}#blueprint`
+      }))
+    });
+    if (path === '/calculator') graph.push({
+      '@type': 'WebApplication', '@id': url + '#planner', name: 'YourGrowth Growth Planner',
+      description, url, applicationCategory: 'BusinessApplication', operatingSystem: 'Any',
+      isAccessibleForFree: true, provider: { '@id': organization },
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }
+    });
+    if (path === '/case-studies') graph.push({
+      '@type': 'ItemList', '@id': url + '#use-cases', name: 'Illustrative business solutions and use cases',
+      itemListElement: USE_CASES.map((item, index) => ({
+        '@type': 'ListItem', position: index + 1, name: `${item.category}: ${item.title}`, description: `${item.challenge} ${item.approach}`
+      }))
     });
     if (guide) graph.push({
       '@type': 'Article', '@id': url + '#article', headline: guide.title, description, url,
       datePublished: guide.published, dateModified: guide.updated, inLanguage: SITE.language,
       author: { '@id': organization }, publisher: { '@id': organization }, mainEntityOfPage: { '@id': url + '#webpage' },
-      image: SITE.url + SITE.socialImage.path, citation: guide.sources.map(source => source.url)
+      image: imageUrl, citation: guide.sources.map(source => source.url)
     });
     if (path === '/guides') graph.push({
-      '@type': 'ItemList', '@id': url + '#guides', name: 'MetaVex Digital guides',
+      '@type': 'ItemList', '@id': url + '#guides', name: 'YourGrowth guides',
       itemListElement: GUIDES.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.title, url: SITE.url + '/guides/' + item.slug }))
     });
-    // These answers are rendered by FaqComponent on Home and Contact, and by each service and guide page.
-    const faqs = service?.faqs ?? guide?.faqs ?? (path === '/' || path === '/contact' ? FAQS : null);
+    // These answers are rendered visibly on their matching pages so schema and page content never drift.
+    const faqs = service?.faqs
+      ?? guide?.faqs
+      ?? (path === '/' || path === '/contact'
+        ? FAQS
+        : path === '/services'
+          ? PAGE_FAQS.services
+          : path === '/about'
+            ? PAGE_FAQS.about
+            : path === '/process'
+              ? PAGE_FAQS.process
+              : null);
     if (faqs) graph.push({
       '@type': 'FAQPage', '@id': url + '#faq', isPartOf: { '@id': url + '#webpage' },
       mainEntity: faqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } }))

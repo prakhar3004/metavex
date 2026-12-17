@@ -13,11 +13,11 @@ import { RoiCalculatorComponent, CalculatorMetrics } from '../../components/roi-
       <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 mb-8 sm:mb-12 text-center">
 
         <!-- Breadcrumb -->
-        <div class="flex items-center justify-center gap-2 mb-3">
+        <nav aria-label="Breadcrumb" class="flex items-center justify-center gap-2 mb-3">
           <a routerLink="/" class="text-xs font-mono text-slate-500 hover:text-slate-900">Home</a>
-          <span class="text-xs font-mono text-slate-400">/</span>
-          <span class="text-xs font-mono text-sunset-rose font-bold uppercase">Growth Planner</span>
-        </div>
+          <span class="text-xs font-mono text-slate-400" aria-hidden="true">/</span>
+          <span class="text-xs font-mono text-sunset-rose font-bold uppercase" aria-current="page">Growth Planner</span>
+        </nav>
 
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sunset-rose/10 border border-sunset-rose/25 text-sunset-rose text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider mb-4">
           <span class="w-2 h-2 rounded-full bg-sunset-rose animate-ping"></span>

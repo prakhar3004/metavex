@@ -264,6 +264,7 @@ test('page metadata updates descriptions and resets noindex after leaving an unk
   const { PageTitleStrategy } = load('src/app/services/page-title.strategy.ts', {
     modules: { '@angular/router': { TitleStrategy }, '@angular/platform-browser': { Meta, Title },
       '../site.config': load('src/app/site.config.ts'), '../components/faq/faq.data': load('src/app/components/faq/faq.data.ts'),
+      '../content/aeo-geo.data': load('src/app/content/aeo-geo.data.ts'),
       '../pages/service-detail/service-pages.data': load('src/app/pages/service-detail/service-pages.data.ts'),
       '../pages/guides/guides.data': load('src/app/pages/guides/guides.data.ts') },
     inject: token => token === documentToken ? document : token === Title ? { setTitle(value) { title = value; } } : meta
@@ -271,24 +272,27 @@ test('page metadata updates descriptions and resets noindex after leaving an unk
   const strategy = new PageTitleStrategy();
   strategy.updateTitle({ url: '/missing', title: 'Not Found', root: { data: { description: 'Missing page', robots: 'noindex,follow' } } });
   assert.equal(tags.get('robots'), 'noindex,follow');
-  strategy.updateTitle({ url: '/services?utm_source=test#intro', title: 'Services', root: { firstChild: { data: { description: 'Useful services' } } } });
-  assert.equal(title, 'Services');
-  assert.equal(tags.get('description'), 'Useful services');
-  assert.equal(tags.get('og:description'), 'Useful services');
+  strategy.updateTitle({ url: '/comparison?utm_source=test#intro', title: 'Customer Journey', root: { firstChild: { data: { description: 'Journey comparison' } } } });
+  assert.equal(title, 'Customer Journey');
+  assert.equal(tags.get('description'), 'Journey comparison');
+  assert.equal(tags.get('og:description'), 'Journey comparison');
   assert.match(tags.get('robots'), /^index,follow/);
-  assert.equal(elements.find(element => element.rel === 'canonical').href, 'https://metavex.digital/services');
+  assert.equal(elements.find(element => element.rel === 'canonical').href, 'https://yourgrowth.digital/comparison');
   const graph = JSON.parse(elements.find(element => element.id === 'site-structured-data').textContent)['@graph'];
   assert.equal(graph.find(node => node['@type'] === 'Organization').telephone, '+919026231351');
-  assert.ok(graph.find(node => node['@type'] === 'WebSite').alternateName.includes('MetaVex'), 'site name schema must list the short brand name');
-  assert.ok(graph.find(node => node['@type'] === 'Organization').sameAs.every(link => link.startsWith('https://')), 'profile links are absolute');
-  assert.equal(tags.get('og:image'), 'https://metavex.digital/og-image.png');
+  assert.ok(graph.find(node => node['@type'] === 'WebSite').alternateName.includes('Your Growth'), 'site name schema must list alternate brand spellings');
+  assert.ok((graph.find(node => node['@type'] === 'Organization').sameAs ?? []).every(link => link.startsWith('https://')), 'profile links are absolute');
+  assert.equal(tags.get('og:image'), 'https://yourgrowth.digital/og-image.png');
   assert.equal(tags.get('twitter:card'), 'summary_large_image');
   assert.ok(!graph.some(node => node['@type'] === 'FAQPage'), 'no FAQ schema on a page without visible FAQs');
-  const offers = graph.find(node => node['@type'] === 'OfferCatalog').itemListElement;
-  assert.ok(offers.every(offer => offer.itemOffered.url.startsWith('https://metavex.digital/services/')), 'each offer links to its own service page');
+  strategy.updateTitle({ url: '/services', title: 'Services', root: { firstChild: { data: { description: 'Useful services' } } } });
+  const servicesGraph = JSON.parse(elements.find(element => element.id === 'site-structured-data').textContent)['@graph'];
+  const offers = servicesGraph.find(node => node['@type'] === 'OfferCatalog').itemListElement;
+  assert.ok(offers.every(offer => offer.itemOffered.url.startsWith('https://yourgrowth.digital/services/')), 'each offer links to its own service page');
+  assert.ok(servicesGraph.find(node => node['@type'] === 'FAQPage').mainEntity.length >= 3, 'services index FAQs appear in schema');
   strategy.updateTitle({ url: '/services/meta-ads', title: 'Meta Ads', root: { firstChild: { data: { description: 'Ads', service: 'meta-ads' } } } });
   const serviceGraph = JSON.parse(elements.find(element => element.id === 'site-structured-data').textContent)['@graph'];
-  assert.equal(serviceGraph.find(node => node['@type'] === 'Service').url, 'https://metavex.digital/services/meta-ads');
+  assert.equal(serviceGraph.find(node => node['@type'] === 'Service').url, 'https://yourgrowth.digital/services/meta-ads');
   assert.deepEqual(serviceGraph.find(node => node['@type'] === 'BreadcrumbList').itemListElement.map(crumb => crumb.name), ['Home', 'Services', 'Meta Ads']);
   assert.ok(serviceGraph.find(node => node['@type'] === 'FAQPage').mainEntity.length >= 3, 'service FAQs appear in schema');
   assert.equal(tags.get('og:type'), 'website');

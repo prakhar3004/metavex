@@ -1,6 +1,7 @@
 import { Component, Output, EventEmitter } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ServicesBentoComponent } from '../../components/services-bento/services-bento.component';
+import { PAGE_FAQS } from '../../content/aeo-geo.data';
 import { SERVICE_PAGES } from '../service-detail/service-pages.data';
 
 @Component({
@@ -14,11 +15,11 @@ import { SERVICE_PAGES } from '../service-detail/service-pages.data';
       <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 mb-8 sm:mb-14 text-center">
 
         <!-- Breadcrumb & Badge -->
-        <div class="flex items-center justify-center gap-2 mb-3">
+        <nav aria-label="Breadcrumb" class="flex items-center justify-center gap-2 mb-3">
           <a routerLink="/" class="text-xs font-mono text-slate-500 hover:text-slate-900">Home</a>
-          <span class="text-xs font-mono text-slate-400">/</span>
-          <span class="text-xs font-mono text-sunset-rose font-bold uppercase">Services</span>
-        </div>
+          <span class="text-xs font-mono text-slate-400" aria-hidden="true">/</span>
+          <span class="text-xs font-mono text-sunset-rose font-bold uppercase" aria-current="page">Services</span>
+        </nav>
 
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sunset-rose/10 border border-sunset-rose/25 text-sunset-rose text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider mb-4">
           <span class="w-2 h-2 rounded-full bg-sunset-rose animate-ping"></span>
@@ -89,7 +90,7 @@ import { SERVICE_PAGES } from '../service-detail/service-pages.data';
 
             <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
               <span class="text-2xl mb-3 block">⚡</span>
-              <h4 class="font-heading font-bold text-base text-slate-900 mb-2">Web Engineering</h4>
+              <h3 class="font-heading font-bold text-base text-slate-900 mb-2">Web Engineering</h3>
               <ul class="space-y-2 text-xs font-mono text-slate-600">
                 <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Mobile layout and page speed improvements</li>
                 <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Payment integration where needed</li>
@@ -100,7 +101,7 @@ import { SERVICE_PAGES } from '../service-detail/service-pages.data';
 
             <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
               <span class="text-2xl mb-3 block">📈</span>
-              <h4 class="font-heading font-bold text-base text-slate-900 mb-2">Meta & Instagram Ads</h4>
+              <h3 class="font-heading font-bold text-base text-slate-900 mb-2">Meta & Instagram Ads</h3>
               <ul class="space-y-2 text-xs font-mono text-slate-600">
                 <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Conversion tracking setup where suitable</li>
                 <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Audience, offer, and creative testing</li>
@@ -111,7 +112,7 @@ import { SERVICE_PAGES } from '../service-detail/service-pages.data';
 
             <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
               <span class="text-2xl mb-3 block">💬</span>
-              <h4 class="font-heading font-bold text-base text-slate-900 mb-2">WhatsApp Automation</h4>
+              <h3 class="font-heading font-bold text-base text-slate-900 mb-2">WhatsApp Automation</h3>
               <ul class="space-y-2 text-xs font-mono text-slate-600">
                 <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Automated replies to common questions</li>
                 <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Catalog sharing and inquiry collection</li>
@@ -139,12 +140,26 @@ import { SERVICE_PAGES } from '../service-detail/service-pages.data';
         </div>
       </section>
 
+      <!-- Services FAQs (mirrored in FAQPage schema) -->
+      <section class="max-w-4xl mx-auto px-3.5 sm:px-6 lg:px-8 mt-12 sm:mt-16" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="font-heading text-xl sm:text-3xl font-extrabold text-slate-900 text-center mb-6 sm:mb-8">Common Questions About Services</h2>
+        <div class="space-y-3">
+          @for (faq of faqs; track faq.question) {
+            <details class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+              <summary class="min-h-11 cursor-pointer font-heading text-sm sm:text-base font-bold text-slate-900 leading-relaxed py-2">{{ faq.question }}</summary>
+              <p class="pt-2 text-sm sm:text-base leading-relaxed text-slate-600">{{ faq.answer }}</p>
+            </details>
+          }
+        </div>
+      </section>
+
     </div>
   `
 })
 export class ServicesPageComponent {
   @Output() openLeadModal = new EventEmitter<void>();
   public readonly servicePages = SERVICE_PAGES;
+  public readonly faqs = PAGE_FAQS.services;
 
   public onOpenAudit() {
     this.openLeadModal.emit();

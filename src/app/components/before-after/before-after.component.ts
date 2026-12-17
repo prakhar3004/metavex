@@ -19,7 +19,7 @@ import { SoundService } from '../../services/sound.service';
         </div>
       </div>
       <div class="grid grid-cols-1 gap-5 sm:gap-6" [class.lg:grid-cols-2]="currentView() === 'compare'">
-        @if (currentView() !== 'metavex') {
+        @if (currentView() !== 'yourgrowth') {
           <div class="bg-white border border-rose-200 rounded-3xl p-5 sm:p-8 shadow-sm">
             <p class="text-xs font-mono uppercase tracking-wider text-rose-600 font-bold mb-2">Common Gaps</p>
             <h3 class="font-heading text-xl sm:text-2xl font-bold text-slate-900 mb-5">When Every Step Takes Extra Effort</h3>
@@ -54,11 +54,11 @@ import { SoundService } from '../../services/sound.service';
 })
 export class BeforeAfterComponent {
   public sound = inject(SoundService);
-  public currentView = signal<'compare' | 'metavex' | 'traditional'>('compare');
-  public readonly views: { id: 'compare' | 'metavex' | 'traditional'; label: string }[] = [
+  public currentView = signal<'compare' | 'yourgrowth' | 'traditional'>('compare');
+  public readonly views: { id: 'compare' | 'yourgrowth' | 'traditional'; label: string }[] = [
     { id: 'compare', label: 'Side by Side' },
     { id: 'traditional', label: 'Common Gaps' },
-    { id: 'metavex', label: 'A Better Setup' }
+    { id: 'yourgrowth', label: 'A Better Setup' }
   ];
   public readonly comparisons = [
     { area: 'Website', gap: 'Visitors have to search for what you offer, what it includes, and how to contact you.', approach: 'Mobile-friendly pages that explain your offer and make an inquiry easy to start.' },
@@ -66,7 +66,7 @@ export class BeforeAfterComponent {
     { area: 'Customer Replies', gap: 'Common questions wait in a queue while your team handles the day’s work.', approach: 'Planned replies and catalog sharing, with a clear handover to your team when needed.' },
     { area: 'Follow-Ups', gap: 'Lead details are spread across chats and spreadsheets, making the next action hard to track.', approach: 'A shared lead view and reminders that help your team see who needs a follow-up.' }
   ];
-  public setView(view: 'compare' | 'metavex' | 'traditional') {
+  public setView(view: 'compare' | 'yourgrowth' | 'traditional') {
     this.sound.playClick();
     this.currentView.set(view);
   }
