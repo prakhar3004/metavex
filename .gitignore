@@ -38,6 +38,11 @@ yarn-error.log
 testem.log
 /typings
 __screenshots__/
+/test-results/
+/playwright-report/
+
+# Optional local design skill with its own reference datasets
+/.agents/skills/ui-ux-pro-max/
 
 # System files
 .DS_Store

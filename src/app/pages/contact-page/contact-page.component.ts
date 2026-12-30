@@ -20,7 +20,10 @@ import { FaqComponent } from '../../components/faq/faq.component';
         </nav>
 
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sunset-rose/10 border border-sunset-rose/25 text-sunset-rose text-xs font-mono font-bold uppercase tracking-wider mb-4">
-          <span class="w-2 h-2 rounded-full bg-sunset-rose animate-ping"></span>
+          <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sunset-rose opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-sunset-rose"></span>
+          </span>
           Let’s Talk About Your Business
         </div>
 

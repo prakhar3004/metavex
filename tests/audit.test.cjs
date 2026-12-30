@@ -155,6 +155,10 @@ test('brief requires a phone, validates optional email and safely encodes editab
   planner.revenueChangePercent.set(-10);
   planner.claimBlueprint.subscribe(metrics => { brief.prefillMetrics = metrics; });
   planner.onClaimBlueprint();
+  assert.doesNotMatch(brief.briefMessage, /Planning scenario|Monthly revenue baseline/);
+  assert.doesNotMatch(decodeURIComponent(brief.whatsAppDraftUrl), /Monthly ad budget/);
+  assert.doesNotMatch(decodeURIComponent(brief.emailDraftUrl), /Monthly ad budget/);
+  brief.selectRevenueTier('early');
   assert.match(brief.briefMessage, /my assumptions, not a forecast/);
   assert.match(brief.briefMessage, /Revenue change assumption: -10%/);
   brief.prevStep();
@@ -194,7 +198,7 @@ test('unsupported WebGL does not crash the page and touch devices do not activat
 });
 
 test('route transitions release old CTA subscriptions and clear stale planner context', () => {
-  const { App } = load('src/app/app.ts');
+  const { App } = load('src/app/app.ts', { inject: () => ({ ...sound, track() {} }) });
   const app = new App();
   const oldPage = new EventEmitter();
   app.onRouteActivate({ openLeadModal: oldPage });
@@ -265,6 +269,7 @@ test('page metadata updates descriptions and resets noindex after leaving an unk
     modules: { '@angular/router': { TitleStrategy }, '@angular/platform-browser': { Meta, Title },
       '../site.config': load('src/app/site.config.ts'), '../components/faq/faq.data': load('src/app/components/faq/faq.data.ts'),
       '../content/aeo-geo.data': load('src/app/content/aeo-geo.data.ts'),
+      '../content/pricing': load('src/app/content/pricing.ts'),
       '../pages/service-detail/service-pages.data': load('src/app/pages/service-detail/service-pages.data.ts'),
       '../pages/guides/guides.data': load('src/app/pages/guides/guides.data.ts') },
     inject: token => token === documentToken ? document : token === Title ? { setTitle(value) { title = value; } } : meta
@@ -288,8 +293,12 @@ test('page metadata updates descriptions and resets noindex after leaving an unk
   strategy.updateTitle({ url: '/services', title: 'Services', root: { firstChild: { data: { description: 'Useful services' } } } });
   const servicesGraph = JSON.parse(elements.find(element => element.id === 'site-structured-data').textContent)['@graph'];
   const offers = servicesGraph.find(node => node['@type'] === 'OfferCatalog').itemListElement;
-  assert.ok(offers.every(offer => offer.itemOffered.url.startsWith('https://yourgrowth.digital/services/')), 'each offer links to its own service page');
+  assert.ok(offers.every(offer => offer.itemOffered.url.startsWith('https://yourgrowth.digital/services/') && offer.priceCurrency === 'INR'), 'each offer links to its own service page with INR price');
   assert.ok(servicesGraph.find(node => node['@type'] === 'FAQPage').mainEntity.length >= 3, 'services index FAQs appear in schema');
+  strategy.updateTitle({ url: '/pricing', title: 'Pricing', root: { firstChild: { data: { description: 'Launch prices' } } } });
+  const pricingGraph = JSON.parse(elements.find(element => element.id === 'site-structured-data').textContent)['@graph'];
+  assert.equal(pricingGraph.find(node => node['@type'] === 'OfferCatalog').itemListElement.length, 5, 'pricing page exposes 5 offers');
+  assert.ok(pricingGraph.find(node => node['@type'] === 'FAQPage').mainEntity.length >= 3, 'pricing FAQs appear in schema');
   strategy.updateTitle({ url: '/services/meta-ads', title: 'Meta Ads', root: { firstChild: { data: { description: 'Ads', service: 'meta-ads' } } } });
   const serviceGraph = JSON.parse(elements.find(element => element.id === 'site-structured-data').textContent)['@graph'];
   assert.equal(serviceGraph.find(node => node['@type'] === 'Service').url, 'https://yourgrowth.digital/services/meta-ads');

@@ -85,7 +85,7 @@ import { RouterLink } from '@angular/router';
               <p class="text-[9px] sm:text-[11px] font-mono text-slate-500 uppercase font-semibold">Friendly Layout</p>
             </div>
             <div>
-              <p class="text-lg sm:text-xl font-heading font-extrabold text-sky-600">Clear</p>
+              <p class="text-lg sm:text-xl font-heading font-extrabold text-sky-700">Clear</p>
               <p class="text-[9px] sm:text-[11px] font-mono text-slate-500 uppercase font-semibold">Service Pages</p>
             </div>
             <div>
@@ -170,11 +170,11 @@ import { RouterLink } from '@angular/router';
 
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="flex items-center gap-2.5 sm:gap-3">
-              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sky-50 border border-sky-200 text-sky-600 flex items-center justify-center font-bold text-base sm:text-lg shadow-sm shrink-0">
+              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center font-bold text-base sm:text-lg shadow-sm shrink-0">
                 🤖
               </div>
               <div>
-                <span class="text-[10px] sm:text-[11px] font-mono text-sky-600 uppercase tracking-wider font-bold">Service 03</span>
+                <span class="text-[10px] sm:text-[11px] font-mono text-sky-700 uppercase tracking-wider font-bold">Service 03</span>
                 <h3 class="font-heading text-lg sm:text-xl font-bold text-slate-900"><a routerLink="/services/whatsapp-automation" class="hover:text-sunset-rose transition-colors">WhatsApp Replies & Follow-Ups</a></h3>
               </div>
             </div>
@@ -198,7 +198,7 @@ import { RouterLink } from '@angular/router';
 
               <!-- Node 1 -->
               <div class="p-3 sm:p-3.5 rounded-xl bg-white border border-slate-200 shadow-xs hover:border-sky-400 transition-colors text-center">
-                <span class="inline-block p-1.5 sm:p-2 rounded-lg bg-sky-50 text-sky-600 mb-1 sm:mb-2 text-base">📥</span>
+                <span class="inline-block p-1.5 sm:p-2 rounded-lg bg-sky-50 text-sky-700 mb-1 sm:mb-2 text-base">📥</span>
                 <h4 class="font-heading text-[11px] sm:text-xs font-bold text-slate-900">New Inquiry</h4>
                 <p class="text-[9px] sm:text-[10px] font-mono text-slate-500 mt-0.5">Ad or Website</p>
                 <span class="mt-1.5 inline-block text-[9px] font-mono px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-semibold">Capture Details</span>
@@ -284,7 +284,7 @@ import { RouterLink } from '@angular/router';
 
           <div class="pt-3 sm:pt-4 border-t border-slate-200 flex flex-wrap gap-2 items-center justify-between text-xs font-mono text-slate-700 font-semibold">
             <span>Video Content</span>
-            <span class="text-sky-600 font-bold">Reels + Carousels + Stories</span>
+            <span class="text-sky-700 font-bold">Reels + Carousels + Stories</span>
           </div>
 
         </div>

@@ -1,3 +1,4 @@
+import { STARTING_PRICES } from '../../content/pricing';
 import { Component, EventEmitter, Output, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SITE } from '../../site.config';
@@ -43,7 +44,7 @@ import { GUIDES } from '../guides/guides.data';
             [href]="whatsappUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full sm:w-auto px-6 py-3.5 sm:py-3 rounded-xl sm:rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold text-xs sm:text-sm shadow-md transition-all text-center">
+            class="w-full sm:w-auto px-6 py-3.5 sm:py-3 rounded-xl sm:rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-heading font-bold text-xs sm:text-sm shadow-md transition-all text-center">
             💬 WhatsApp +91 9026231351
           </a>
         </div>
@@ -56,7 +57,7 @@ import { GUIDES } from '../guides/guides.data';
           <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm leading-relaxed">
             <div><dt class="font-semibold text-slate-900">Provider</dt><dd class="text-slate-700"><a routerLink="/about" class="hover:text-sunset-rose">YourGrowth</a>, an Indian digital services startup</dd></div>
             <div><dt class="font-semibold text-slate-900">Service area</dt><dd class="text-slate-700">Businesses across India</dd></div>
-            <div><dt class="font-semibold text-slate-900">Pricing</dt><dd class="text-slate-700">Written quote based on scope, shared before work starts</dd></div>
+            <div><dt class="font-semibold text-slate-900">Pricing</dt><dd class="text-slate-700"><a routerLink="/pricing" class="font-semibold text-electric-violet underline">From {{ price?.fee }} {{ price?.unit }}</a> (excl. GST) · <span class="text-slate-600">Market: {{ price?.marketRange }}</span></dd></div>
             <div><dt class="font-semibold text-slate-900">How to start</dt><dd class="text-slate-700">Call or WhatsApp +91 9026231351, or send a brief on the <a routerLink="/contact" class="text-electric-violet underline underline-offset-4">contact page</a></dd></div>
           </dl>
           @for (guide of guides; track guide.slug) {
@@ -122,7 +123,7 @@ import { GUIDES } from '../guides/guides.data';
           <div class="lg:col-span-2">
             <span class="text-xs font-mono text-sunset-rose uppercase tracking-wider font-bold">Pricing</span>
             <h2 id="cost-heading" class="font-heading text-xl sm:text-3xl font-extrabold text-slate-900 mt-1 mb-3">What Affects the Cost</h2>
-            <p class="text-sm leading-relaxed text-slate-600">There is no fixed package price. You receive a written breakdown of our fees and any third-party costs before deciding. To explore the numbers first, try the <a routerLink="/calculator" class="font-semibold text-electric-violet underline underline-offset-4">growth planner</a>.</p>
+            <p class="text-sm leading-relaxed text-slate-600">See <a routerLink="/pricing" class="font-semibold text-electric-violet underline">launch prices, packages & market benchmarks</a> (excl. GST). {{ price?.whyThisRate }} You receive a written breakdown of our fees and direct third-party costs before deciding. To explore the numbers first, try the <a routerLink="/calculator" class="font-semibold text-electric-violet underline underline-offset-4">growth planner</a>.</p>
           </div>
           <ul class="lg:col-span-3 space-y-3">
             @for (factor of page.costFactors; track factor) {
@@ -179,6 +180,7 @@ export class ServiceDetailPageComponent {
   @Output() openLeadModal = new EventEmitter<void>();
   private readonly slug = inject(ActivatedRoute).snapshot.data['service'] as string;
   public readonly page = SERVICE_PAGES.find(item => item.slug === this.slug) ?? SERVICE_PAGES[0];
+  public readonly price = STARTING_PRICES.find(item => item.slug === this.slug);
   public readonly others = SERVICE_PAGES.filter(item => item !== this.page);
   public readonly guides = GUIDES.filter(guide => guide.relatedService === this.page.slug);
   public readonly whatsappUrl = `https://wa.me/${SITE.phone.replace('+', '')}?text=${encodeURIComponent(this.page.whatsapp)}`;

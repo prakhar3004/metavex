@@ -5,10 +5,11 @@ import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 import { SITE } from '../site.config';
 import { FAQS } from '../components/faq/faq.data';
 import { PAGE_FAQS, PROCESS_STEPS, USE_CASES } from '../content/aeo-geo.data';
+import { STARTING_PRICES } from '../content/pricing';
 import { SERVICE_PAGES, ServicePage } from '../pages/service-detail/service-pages.data';
 import { GUIDES, Guide } from '../pages/guides/guides.data';
 
-const SITE_UPDATED = '2026-12-17';
+const SITE_UPDATED = '2026-12-30';
 
 @Injectable()
 export class PageTitleStrategy extends TitleStrategy {
@@ -73,9 +74,11 @@ export class PageTitleStrategy extends TitleStrategy {
       ? ['h1', '#short-answer-heading', '#takeaways-heading']
       : service || path === '/about'
         ? ['h1', '#glance-heading']
-        : path === '/' || path === '/services' || path === '/process' || path === '/guides' || path === '/contact'
-          ? ['h1', '#faq-heading']
-          : ['h1'];
+        : path === '/pricing'
+          ? ['h1', '#launch-offer-heading', '#justification-heading', '#pricing-faq-heading']
+          : path === '/' || path === '/services' || path === '/process' || path === '/guides' || path === '/contact'
+            ? ['h1', '#faq-heading']
+            : ['h1'];
     const graph: Record<string, unknown>[] = [
       {
         '@type': 'Organization', '@id': organization, name: SITE.name, alternateName: SITE.alternateNames,
@@ -83,6 +86,7 @@ export class PageTitleStrategy extends TitleStrategy {
         logo: { '@type': 'ImageObject', url: SITE.url + '/logo.png', width: 512, height: 512 },
         image: imageUrl,
         email: SITE.email, telephone: SITE.phone,
+        priceRange: '₹2,999–₹2,50,000+',
         foundingLocation: { '@type': 'Country', name: 'India' },
         areaServed: { '@type': 'Country', name: 'India' },
         publishingPrinciples: SITE.url + '/about',
@@ -106,7 +110,7 @@ export class PageTitleStrategy extends TitleStrategy {
       }
     ];
     if (path !== '/') {
-      const names: Record<string, string> = { '/services': 'Services', '/about': 'About', '/guides': 'Guides', '/comparison': 'Customer Journey', '/calculator': 'Growth Planner', '/case-studies': 'Illustrative Use Cases', '/process': 'Our Process', '/contact': 'Contact' };
+      const names: Record<string, string> = { '/pricing': 'Pricing', '/privacy': 'Privacy notice', '/terms': 'Terms and refunds', '/services': 'Services', '/about': 'About', '/guides': 'Guides', '/comparison': 'Customer Journey', '/calculator': 'Growth Planner', '/case-studies': 'Illustrative Use Cases', '/process': 'Our Process', '/contact': 'Contact' };
       const trail = [
         { name: 'Home', item: SITE.url + '/' },
         ...(service ? [{ name: 'Services', item: SITE.url + '/services' }] : []),
@@ -119,9 +123,18 @@ export class PageTitleStrategy extends TitleStrategy {
       '@type': 'Service', '@id': url + '#service', name: service.label, serviceType: service.name, description, url,
       provider: { '@id': organization }, areaServed: { '@type': 'Country', name: 'India' }
     });
-    if (path === '/' || path === '/services') graph.push({
+    if (path === '/' || path === '/services' || path === '/pricing') graph.push({
       '@type': 'OfferCatalog', '@id': url + '#services', name: 'YourGrowth services',
-      itemListElement: SERVICE_PAGES.map(item => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: item.name, provider: { '@id': organization }, url: SITE.url + '/services/' + item.slug } }))
+      itemListElement: SERVICE_PAGES.map(item => {
+        const entry = STARTING_PRICES.find(p => p.slug === item.slug);
+        const numericPrice = entry ? entry.fee.replace(/[^\d]/g, '') : '';
+        return {
+          '@type': 'Offer',
+          ...(numericPrice ? { price: numericPrice, priceCurrency: 'INR', priceValidUntil: '2027-03-31' } : {}),
+          ...(entry ? { description: entry.scope } : {}),
+          itemOffered: { '@type': 'Service', name: item.name, provider: { '@id': organization }, url: SITE.url + '/services/' + item.slug }
+        };
+      })
     });
     if (path === '/process') graph.push({
       '@type': 'HowTo', '@id': url + '#process', name: 'How YourGrowth plans, builds, tests, and launches projects',
@@ -165,7 +178,9 @@ export class PageTitleStrategy extends TitleStrategy {
               ? PAGE_FAQS.process
               : path === '/guides'
                 ? PAGE_FAQS.guides
-                : null);
+                : path === '/pricing'
+                  ? PAGE_FAQS.pricing
+                  : null);
     if (faqs) graph.push({
       '@type': 'FAQPage', '@id': url + '#faq', isPartOf: { '@id': url + '#webpage' },
       mainEntity: faqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } }))

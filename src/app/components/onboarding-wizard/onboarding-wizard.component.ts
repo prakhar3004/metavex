@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, signal, inject } from '@angular/core';
+import { ElementRef, ViewChild, Component, Input, Output, EventEmitter, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { LeadCaptureService } from '../../services/lead-capture.service';
 import { SoundService } from '../../services/sound.service';
@@ -13,7 +13,7 @@ import { CalculatorMetrics } from '../roi-calculator/roi-calculator.component';
     <dialog appModal (dismiss)="onClose()" aria-labelledby="brief-dialog-title" class="modal-overlay items-center p-3 sm:p-6">
 
       <!-- Wizard Card Container - Luxury Light -->
-      <div class="modal-panel relative w-full max-w-2xl min-w-0 overflow-y-auto rounded-2xl sm:rounded-3xl bg-white border border-slate-200 p-4 sm:p-8 md:p-10 shadow-2xl text-slate-900">
+      <div #panel class="modal-panel relative w-full max-w-2xl min-w-0 overflow-y-auto rounded-2xl sm:rounded-3xl bg-white border border-slate-200 p-4 sm:p-8 md:p-10 shadow-2xl text-slate-900">
 
         <!-- Subtle Top Glow -->
         <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-sunset-rose/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -25,7 +25,7 @@ import { CalculatorMetrics } from '../roi-calculator/roi-calculator.component';
               0{{ currentStep() }}
             </span>
             <div>
-              <h2 id="brief-dialog-title" class="text-xs font-mono uppercase tracking-wide text-slate-600 font-bold">Your Project Brief</h2>
+              <h2 id="brief-dialog-title" #stepTitle tabindex="-1" class="text-xs font-mono uppercase tracking-wide text-slate-600 font-bold">Your Project Brief</h2>
               <p aria-live="polite" class="font-heading text-base sm:text-lg font-bold text-slate-900">Step {{ currentStep() }} of 4</p>
             </div>
           </div>
@@ -43,9 +43,9 @@ import { CalculatorMetrics } from '../roi-calculator/roi-calculator.component';
         <!-- STEP 1: Bottleneck Extraction -->
         @if (currentStep() === 1) {
           <div class="animate-in fade-in slide-in-from-right-4 duration-200">
-            <h4 class="font-heading text-lg sm:text-2xl font-bold text-slate-900 mb-1.5 sm:mb-2 leading-tight">
+            <h3 class="font-heading text-lg sm:text-2xl font-bold text-slate-900 mb-1.5 sm:mb-2 leading-tight">
               What Would You Like to Improve First?
-            </h4>
+            </h3>
             <p class="text-slate-600 text-sm mb-5 sm:mb-6 leading-relaxed">
               Choose the challenge that feels closest to yours. We can explore the details together.
             </p>
@@ -97,11 +97,12 @@ import { CalculatorMetrics } from '../roi-calculator/roi-calculator.component';
         <!-- STEP 2: Target Revenue & Horizon -->
         @if (currentStep() === 2) {
           <div class="animate-in fade-in slide-in-from-right-4 duration-200">
-            <h4 class="font-heading text-lg sm:text-2xl font-bold text-slate-900 mb-1.5 sm:mb-2 leading-tight">
+            <h3 class="font-heading text-lg sm:text-2xl font-bold text-slate-900 mb-1.5 sm:mb-2 leading-tight">
               What Stage Is Your Business At?
-            </h4>
+            </h3>
             <p class="text-slate-600 text-sm mb-5 sm:mb-6 leading-relaxed">
-              Choose an approximate monthly revenue range, or skip sharing it. This simply gives us some context.
+              Choose a monthly revenue range or skip this question.
+              @if (prefillMetrics) { Choosing “Prefer Not to Share” also removes all planner figures from your brief and drafts. }
             </p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 mb-6 sm:mb-8">
@@ -148,9 +149,9 @@ import { CalculatorMetrics } from '../roi-calculator/roi-calculator.component';
         <!-- STEP 3: Business Details & Contact -->
         @if (currentStep() === 3) {
           <div class="animate-in fade-in slide-in-from-right-4 duration-200">
-            <h4 class="font-heading text-lg sm:text-2xl font-bold text-slate-900 mb-1.5 sm:mb-2 leading-tight">
+            <h3 class="font-heading text-lg sm:text-2xl font-bold text-slate-900 mb-1.5 sm:mb-2 leading-tight">
               Tell Us a Little About Your Business
-            </h4>
+            </h3>
             <p class="text-slate-600 text-sm mb-5 sm:mb-6 leading-relaxed">
               Add your details and what you want to improve. Next, review the details before sending your request to our team.
             </p>
@@ -184,11 +185,11 @@ import { CalculatorMetrics } from '../roi-calculator/roi-calculator.component';
                     type="email"
                     id="workEmail" name="workEmail" autocomplete="email" maxlength="254"
                     [(ngModel)]="formEmail"
-                    #emailField="ngModel" [attr.aria-invalid]="emailField.touched && !validEmail ? true : null" aria-describedby="email-error"
+                    #emailField="ngModel" [attr.aria-invalid]="emailField.touched && (emailField.invalid || !validEmail) ? true : null" aria-describedby="email-error"
                     email
                     placeholder="rahul@mycompany.in"
                     class="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-sunset-rose text-xs sm:text-sm">
-                  @if (emailField.touched && !validEmail) {
+                  @if (emailField.touched && (emailField.invalid || !validEmail)) {
                     <p id="email-error" role="alert" class="mt-2 text-xs text-rose-700">Enter a valid email address, or leave this optional field empty.</p>
                   }
                 </div>
@@ -206,8 +207,8 @@ import { CalculatorMetrics } from '../roi-calculator/roi-calculator.component';
                 @if (phoneField.touched && !validPhone) {
                   <p id="phone-error" role="alert" class="mt-2 text-xs text-rose-700">Enter a phone number with 7–15 digits so our team can reply.</p>
                 }
-                <span class="text-[10px] font-mono text-slate-500 mt-1 block font-medium">
-                  We’ll use your details to respond to this request. You can review them before sending.
+                <span class="text-xs font-mono text-slate-600 mt-1 block font-medium">
+                  We’ll use these details to reply. <a href="/privacy" target="_blank" rel="noopener noreferrer" class="underline">Privacy notice (opens in a new tab)</a>
                 </span>
               </div>
 
@@ -250,7 +251,7 @@ import { CalculatorMetrics } from '../roi-calculator/roi-calculator.component';
               </div>
             } @else {
             <span class="text-xs font-mono font-bold uppercase tracking-wider text-sunset-rose">Ready to Review</span>
-            <h4 class="font-heading text-xl sm:text-2xl font-extrabold text-slate-900 mt-2 mb-3">Here Is Your Brief, {{ formName }}.</h4>
+            <h3 class="font-heading text-xl sm:text-2xl font-extrabold text-slate-900 mt-2 mb-3">Here Is Your Brief, {{ formName }}.</h3>
             <p class="text-sm text-slate-600 leading-relaxed mb-5">Check your details, then send your request. Prefer to start a conversation directly? You can also use WhatsApp or email below.</p>
             <pre class="max-w-full whitespace-pre-wrap [overflow-wrap:anywhere] font-body text-sm leading-relaxed text-slate-700 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 mb-5">{{ briefMessage }}</pre>
             <p class="text-xs text-slate-500 leading-relaxed mb-5">Your request is saved only after you tap Send My Request and receive a confirmation. We’ll contact you about this inquiry.</p>
@@ -273,6 +274,21 @@ import { CalculatorMetrics } from '../roi-calculator/roi-calculator.component';
   `
 })
 export class OnboardingWizardComponent {
+  @ViewChild('panel') private panel?: ElementRef<HTMLElement>;
+  @ViewChild('stepTitle') private stepTitle?: ElementRef<HTMLElement>;
+
+  private showStep(step: number) {
+    this.currentStep.set(step);
+    if (this.panel) {
+      this.panel.nativeElement.scrollTop = 0;
+      this.stepTitle?.nativeElement.focus({ preventScroll: true });
+    }
+  }
+
+  private get sharedMetrics() {
+    return this.selectedRevenue() === 'private' ? null : this.prefillMetrics ?? null;
+  }
+
   public sound = inject(SoundService);
   private readonly leadCapture = inject(LeadCaptureService);
   public readonly isSubmitting = signal(false);
@@ -283,6 +299,7 @@ export class OnboardingWizardComponent {
 
   @Input() prefillMetrics?: CalculatorMetrics | null;
   @Output() close = new EventEmitter<void>();
+  @Output() saved = new EventEmitter<void>();
 
   public currentStep = signal<number>(1);
   public selectedBottleneck = signal<string>('');
@@ -344,7 +361,7 @@ export class OnboardingWizardComponent {
     this.sound.playClick();
     if (this.currentStep() === 1 && !this.selectedBottleneck()) return;
     if (this.currentStep() === 2 && !this.selectedRevenue()) return;
-    this.currentStep.set(Math.min(4, this.currentStep() + 1));
+    this.showStep(Math.min(4, this.currentStep() + 1));
   }
 
   public prevStep() {
@@ -354,7 +371,7 @@ export class OnboardingWizardComponent {
       this.submissionError.set('');
     }
     this.sound.playClick();
-    this.currentStep.set(Math.max(1, this.currentStep() - 1));
+    this.showStep(Math.max(1, this.currentStep() - 1));
   }
 
   public get validEmail(): boolean {
@@ -377,7 +394,7 @@ export class OnboardingWizardComponent {
   public submitLead() {
     if (!this.canReview) return;
     this.sound.playClick();
-    this.currentStep.set(4);
+    this.showStep(4);
   }
 
   public get briefMessage(): string {
@@ -394,7 +411,7 @@ export class OnboardingWizardComponent {
     if (this.formEmail.trim()) lines.push(`Email: ${this.formEmail.trim()}`);
     if (this.formPhone.trim()) lines.push(`Phone: ${this.formPhone.trim()}`);
     if (this.formGoal.trim()) lines.push(`My requirements: ${this.formGoal.trim()}`);
-    const metrics = this.prefillMetrics;
+    const metrics = this.sharedMetrics;
     if (metrics) {
       const inr = (value: number) => `${value < 0 ? '-' : ''}₹${Math.abs(value).toLocaleString('en-IN')}`;
       lines.push('', 'Planning scenario (my assumptions, not a forecast):',
@@ -431,11 +448,15 @@ export class OnboardingWizardComponent {
         phone: this.formPhone.trim(), email: this.formEmail.trim(), challenge: this.selectedBottleneck(),
         stage: this.selectedRevenue(), requirements: this.formGoal.trim(),
         sourcePage: typeof location !== 'undefined' ? location.pathname : '/',
-        websiteConfirmation: this.websiteConfirmation, metrics: this.prefillMetrics ?? null
+        websiteConfirmation: this.websiteConfirmation, metrics: this.sharedMetrics
       });
       this.savedLeadId.set(leadId);
-    } catch {
-      this.submissionError.set('We could not save your request right now. Your details are still here. Please retry, or contact us on WhatsApp or email below.');
+      this.saved.emit();
+    } catch (error) {
+      const detail = error instanceof Error && (error.message.startsWith('Several requests') || /could not save/i.test(error.message))
+        ? error.message
+        : 'We could not save your request right now. Your details are still here. Please retry, or contact us on WhatsApp or email below.';
+      this.submissionError.set(detail);
     } finally {
       this.isSubmitting.set(false);
     }

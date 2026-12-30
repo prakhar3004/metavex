@@ -6,8 +6,8 @@ const output = path.resolve('dist/yourgrowth/browser');
 const base = 'https://yourgrowth.digital';
 const servicePages = ['website-development', 'meta-ads', 'whatsapp-automation', 'social-media-content', 'business-automation'].map(slug => 'services/' + slug);
 const guidePages = ['whatsapp-business-app-vs-api', 'meta-ads-for-small-business-india', 'business-website-checklist'].map(slug => 'guides/' + slug);
-const routes = ['', 'services', ...servicePages, 'about', 'guides', ...guidePages, 'comparison', 'calculator', 'case-studies', 'process', 'contact'];
-const faqRoutes = new Set(['', 'services', 'about', 'process', 'guides', 'contact', ...servicePages, ...guidePages]);
+const routes = ['', 'services', ...servicePages, 'about', 'guides', ...guidePages, 'comparison', 'calculator', 'case-studies', 'process', 'pricing', 'privacy', 'terms', 'contact'];
+const faqRoutes = new Set(['', 'services', 'about', 'process', 'guides', 'contact', 'pricing', ...servicePages, ...guidePages]);
 const titles = new Set();
 const descriptions = new Set();
 const strip = value => value.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -63,6 +63,11 @@ for (const route of routes) {
   if (route === 'process') assert.equal(graph.find(node => node['@type'] === 'HowTo')?.step.length, 4, 'process page needs 4-step HowTo schema');
   if (route === 'calculator') assert.equal(graph.find(node => node['@type'] === 'WebApplication')?.url, url, 'calculator page needs WebApplication schema');
   if (route === 'case-studies') assert.equal(graph.find(node => node['@type'] === 'ItemList')?.itemListElement.length, 4, 'case-studies page needs ItemList schema');
+  if (route === 'pricing') {
+    const offers = graph.find(node => node['@type'] === 'OfferCatalog')?.itemListElement ?? [];
+    assert.equal(offers.length, 5, 'pricing page needs 5 OfferCatalog entries');
+    assert.ok(offers.every(offer => offer.priceCurrency === 'INR' && Number(offer.price) > 0), 'pricing offers need INR prices');
+  }
   if (servicePages.includes(route)) {
     assert.equal(graph.find(node => node['@type'] === 'Service')?.url, url, `${route}: missing Service schema`);
     assert.equal(graph.find(node => node['@type'] === 'BreadcrumbList').itemListElement.length, 3, `${route}: breadcrumb must include Services`);

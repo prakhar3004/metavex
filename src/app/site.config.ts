@@ -1,6 +1,9 @@
 // Official profiles the owner controls. They feed Organization `sameAs`, the footer and the About page.
-// Add Facebook, Instagram, LinkedIn, YouTube or Google Business Profile here once they exist.
-export const PROFILES: readonly { name: string; url: string }[] = [];
+export const PROFILES: readonly { name: string; url: string }[] = [
+  { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61595820420995' },
+  { name: 'Instagram', url: 'https://www.instagram.com/yourgrowthdigitally/' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/company/yourgrowthdigital/' }
+];
 
 export const SITE = {
   url: 'https://yourgrowth.digital',

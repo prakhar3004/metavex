@@ -480,10 +480,10 @@ export class HeroCanvasComponent implements AfterViewInit, OnDestroy {
   }
 
   private animate() {
-    const clock = new THREE.Clock();
+    const startMs = performance.now();
 
     const renderLoop = () => {
-      const elapsedTime = clock.getElapsedTime();
+      const elapsedTime = (performance.now() - startMs) / 1000;
 
       // Smooth Lerp Mouse Reactivity
       this.mouseX += (this.targetX - this.mouseX) * 0.05;

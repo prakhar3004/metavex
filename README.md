@@ -19,9 +19,32 @@ Open `http://localhost:4200/`. For lead capture, configure `.env.local` using `.
 pnpm run check
 ```
 
-This runs Angular and Node syntax checks, 17 Node regression tests, the production build, and checks against the generated page HTML. `pnpm test` runs the regression tests alone. There is no configured Vitest or browser end-to-end runner.
+This runs Angular and Node syntax checks, Node regression tests, the production build, and checks against the generated page HTML. `pnpm test` runs the regression tests alone.
 
-The build prerenders seventeen public routes, including five service pages under `/services/`, an About page and three guides under `/guides/`, into `dist/yourgrowth/browser`. Page content is present without JavaScript; forms and interactive tools require it. `vercel.json` serves each page's HTML and keeps `/api/leads` available as a Node function.
+The build prerenders twenty public routes, including five service pages under `/services/`, an About page and three guides under `/guides/`, into `dist/yourgrowth/browser`. Page content is present without JavaScript; forms and interactive tools require it. `vercel.json` serves each page's HTML and keeps `/api/leads` available as a Node function.
+
+### Browser tests
+
+Install the Chromium headless shell once after installing dependencies and again after Playwright upgrades.
+
+```powershell
+pnpm exec playwright install --only-shell chromium
+pnpm run test:e2e
+```
+
+Run `pnpm run check:all` for both the regular checks and the browser suite. Playwright starts and stops its own Angular server on `127.0.0.1:4317`. It checks the sitemap pages at 375 and 1440 px, navigation, dialog dismissal, phone validation and retry after a failed save. The browser blocks external requests and mocks lead submissions. No credentials or running API server are needed. Failure traces are under `test-results/e2e/`.
+
+### Coding assistants
+
+Open the repository root in your editor. Codex, VS Code and Claude Code have project settings for [Context7](https://github.com/upstash/context7). Documentation queries go to a remote service. Use public library names and generic questions, keeping private code, credentials and lead details out of requests. Codex and VS Code also use the Angular CLI installed by pnpm. Codex runs it in read-only mode.
+
+The optional [UI/UX Pro Max skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6/.claude/skills/ui-ux-pro-max) runs locally with Python 3. Its datasets are excluded from Git. On a fresh clone, ask Codex's skill installer to install the linked directory into `.agents/skills`. To search the installed references directly, run the following from the project root.
+
+```powershell
+python .agents/skills/ui-ux-pro-max/scripts/search.py "keyboard focus modal" --domain ux
+```
+
+Check framework examples against this project's Angular version before applying them.
 
 ## Operations
 

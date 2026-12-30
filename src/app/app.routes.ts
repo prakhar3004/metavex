@@ -44,6 +44,24 @@ export const routes: Routes = [
     data: { service: 'business-automation', description: "Connect website forms, WhatsApp, Google Sheets, and CRMs so leads, orders, and follow-ups stay organised. Business automation for Indian teams." }
   },
   {
+    path: 'pricing',
+    loadComponent: () => import('./pages/pricing/pricing.component').then(m => m.PricingComponent),
+    title: 'Pricing & Rate Card 2027 | YourGrowth',
+    data: { description: 'Compare YourGrowth launch prices for websites (from ₹9,999), Meta ads, WhatsApp bots, social media, automation & bundles vs Indian market rates (excl. GST).' }
+  },
+  {
+    path: 'privacy',
+    loadComponent: () => import('./pages/policies/policy.component').then(m => m.PolicyComponent),
+    title: 'Privacy Notice | YourGrowth',
+    data: { description: 'How YourGrowth handles enquiries, optional analytics, planner figures and contact drafts, and how to request corrections or deletion.' }
+  },
+  {
+    path: 'terms',
+    loadComponent: () => import('./pages/policies/policy.component').then(m => m.PolicyComponent),
+    title: 'Project Terms, Cancellations and Refunds | YourGrowth',
+    data: { description: 'Read how YourGrowth handles written proposals, advances, project delivery, monthly billing, cancellations and refunds.' }
+  },
+  {
     path: 'about',
     loadComponent: () => import('./pages/about-page/about-page.component').then(module => module.AboutPageComponent),
     title: 'About YourGrowth | Websites, Ads & Automation in India',

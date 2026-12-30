@@ -1,10 +1,23 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <app-custom-cursor></app-custom-cursor>
-<app-navbar (openLeadModal)="openLeadModal()"></app-navbar>
+<app-navbar class="sticky top-0 z-50 block" (openLeadModal)="openLeadModal()"></app-navbar>
 <main id="main-content" tabindex="-1" class="relative min-h-screen min-w-0 bg-[#FAFBFC] text-slate-900">
   <router-outlet (activate)="onRouteActivate($event)" (deactivate)="onRouteDeactivate()"></router-outlet>
 </main>
-<app-footer></app-footer>
+<app-footer (trackingChoices)="measurement.choosing.set(true)"></app-footer>
 @if (showLeadModal()) {
-  <app-onboarding-wizard [prefillMetrics]="prefilledMetrics()" (close)="closeLeadModal()"></app-onboarding-wizard>
+  <app-onboarding-wizard [prefillMetrics]="prefilledMetrics()" (saved)="measurement.track('generate_lead')" (close)="closeLeadModal()"></app-onboarding-wizard>
+} @else if (measurement.choosing()) {
+  <aside aria-label="Tracking choices" class="tracking-panel fixed bottom-3 left-3 right-3 sm:left-auto sm:w-96 z-40 border border-slate-200/90 bg-white/95 backdrop-blur-xl rounded-2xl p-4 shadow-xl">
+    <div class="flex items-start justify-between gap-2">
+      <p class="text-sm leading-relaxed text-slate-700">Allow Google Analytics and Meta Pixel to use cookies to measure visits, contact clicks and enquiries for advertising? <a routerLink="/privacy" class="font-semibold text-electric-violet hover:text-sunset-rose underline underline-offset-2">Privacy notice</a></p>
+      <button type="button" (click)="measurement.choosing.set(false)" aria-label="Close tracking choices" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm -mt-1 -mr-1">✕</button>
+    </div>
+    <div class="grid grid-cols-2 gap-2 mt-3">
+      <button type="button" (click)="measurement.choose(false)" class="min-h-11 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-sm font-heading font-bold hover:bg-slate-100 transition-colors">Decline</button>
+      <button type="button" (click)="measurement.choose(true)" class="min-h-11 rounded-xl bg-gradient-to-r from-sunset-rose via-electric-violet to-cyber-cyan text-white text-sm font-heading font-bold shadow-sm hover:opacity-95 transition-opacity">Allow tracking</button>
+    </div>
+  </aside>
+} @else {
+  <app-chatbot (openLeadModal)="openLeadModal()"></app-chatbot>
 }

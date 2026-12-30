@@ -13,15 +13,15 @@ export const FAQS = [
   },
   {
     question: 'How much will my project cost?',
-    answer: 'Pricing depends on the scope, integrations, and ongoing support you need. Ask for a written breakdown of our fees, ad spend, hosting, and recurring platform costs before deciding.'
+    answer: 'Launch rates (first 10 founding clients or until 31 March 2027, excl. GST) start at ₹9,999 for a One-Page Website (5-page Starter ₹26,999), ₹8,999/month + ad spend for Meta Ads, ₹2,999 for WhatsApp Business App setup (FAQ Bot ₹11,999), ₹13,499/month for Social Media, and ₹9,999 for Zoho CRM basic or ₹11,999 for a Lead Capture Workflow. Third-party costs are paid directly by you.'
   },
   {
     question: 'Do I need to rebuild my existing website?',
-    answer: 'Not always. We first look at your current website and goals. Targeted changes may be enough; a rebuild is an option when the current setup limits what you need.'
+    answer: 'Not always. We first look at your current website and goals. A Website Revamp (from ₹17,999 excl. GST) may be enough; a rebuild is an option when the current setup limits what you need.'
   },
   {
     question: 'How long does a project take?',
-    answer: 'Timing depends on the agreed scope, content, integrations, and approvals. We discuss milestones and responsibilities before the work begins rather than promise one deadline for every project.'
+    answer: 'A One-Page Website goes live in 7 days, a 5-page Starter Website in 2–3 weeks, and a Growth Website in 3–5 weeks once payment, content and access are in place. Integrations, revisions and platform approvals can take longer.'
   },
   {
     question: 'Can you guarantee leads, sales, or advertising returns?',

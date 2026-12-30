@@ -8,34 +8,52 @@ import { SoundService } from '../../services/sound.service';
   standalone: true,
   imports: [RouterLink, RouterLinkActive, ModalDirective],
   template: `
-    <header class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur-xl">
-      <nav aria-label="Main navigation" class="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-3 py-3 sm:px-6 lg:px-8">
-        <a routerLink="/" (click)="closeMobileMenu()" aria-label="YourGrowth home" class="inline-flex min-w-0 shrink-0 items-center gap-2.5 sm:gap-3">
-          <img src="logo-72.png" alt="" width="42" height="36" class="h-9 w-auto shrink-0 object-contain" />
-          <span class="min-w-0">
+    <header class="relative w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-xl shadow-[0_4px_24px_rgba(15,23,42,0.04)]">
+      <!-- Signature Cyber Sunset hairline accent -->
+      <div class="h-[2px] w-full bg-gradient-to-r from-sunset-rose via-electric-violet to-cyber-cyan opacity-90" aria-hidden="true"></div>
+
+      <nav aria-label="Main navigation" class="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-3.5 py-2.5 sm:px-6 lg:px-8">
+        <!-- Brand lockup -->
+        <a routerLink="/" (click)="closeMobileMenu()" aria-label="YourGrowth home" class="inline-flex min-w-0 shrink-0 items-center gap-2.5 sm:gap-3 group">
+          <img src="logo-72.png" alt="" width="42" height="36" class="h-9 w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-105" />
+          <span class="min-w-0 leading-tight">
             <span class="block font-heading text-base font-black tracking-tight text-slate-900 sm:text-lg">YourGrowth</span>
-            <span class="hidden font-mono text-[9px] font-semibold uppercase tracking-wide text-slate-500 md:block">Websites, Ads & Automation</span>
+            <span class="hidden font-mono text-[11px] font-medium tracking-wide text-slate-600 md:block">Websites · Ads · Automation</span>
           </span>
         </a>
 
-        <div class="hidden min-w-0 items-center gap-1 xl:flex">
+        <!-- Desktop pill navigation rail -->
+        <div class="hidden min-w-0 items-center gap-0.5 rounded-full border border-slate-200/90 bg-slate-50/90 p-1 shadow-xs xl:flex">
           @for (link of links; track link.path) {
-            <a [routerLink]="link.path" routerLinkActive="bg-slate-100 text-slate-950" ariaCurrentWhenActive="page" (click)="sound.playClick()" class="rounded-xl px-2.5 py-3 text-xs font-bold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950">{{ link.label }}</a>
+            <a
+              [routerLink]="link.path"
+              routerLinkActive="bg-white text-slate-950 shadow-sm ring-1 ring-slate-200/80"
+              ariaCurrentWhenActive="page"
+              (click)="sound.playClick()"
+              class="rounded-full px-3.5 py-2 text-xs font-heading font-bold text-slate-700 transition-all hover:bg-white/80 hover:text-sunset-rose whitespace-nowrap">
+              {{ link.label }}
+            </a>
           }
         </div>
 
-        <div class="flex shrink-0 items-center gap-2 sm:gap-3">
-          <button type="button" (click)="sound.toggleMute()" [attr.aria-label]="sound.isMuted() ? 'Enable interface sounds' : 'Mute interface sounds'" [attr.aria-pressed]="!sound.isMuted()" class="hidden h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 hover:text-sunset-rose sm:inline-flex">
-            <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M11 5L6 9H2v6h4l5 4V5z" />
-              @if (sound.isMuted()) { <path d="m17 9 6 6m0-6-6 6" /> }
-              @else { <path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" /> }
-            </svg>
+        <!-- Primary action & mobile drawer trigger -->
+        <div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
+          <button
+            type="button"
+            (click)="onOpenLeadModal()"
+            class="min-h-11 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-sunset-rose via-electric-violet to-cyber-cyan px-4 py-2 font-heading text-xs sm:text-sm font-bold text-white shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all whitespace-nowrap sm:px-5">
+            <span class="hidden sm:inline">Discuss My Business</span>
+            <span class="sm:hidden">Let’s Talk</span>
+            <span aria-hidden="true" class="hidden sm:inline">→</span>
           </button>
-          <button type="button" (click)="onOpenLeadModal()" class="min-h-11 rounded-full bg-slate-900 px-3 py-2.5 font-heading text-xs font-bold text-white transition-colors hover:bg-slate-800 sm:px-5">
-            <span class="hidden sm:inline">Discuss My Business</span><span class="sm:hidden">Let’s Talk</span>
-          </button>
-          <button type="button" (click)="toggleMobileMenu()" [attr.aria-expanded]="mobileMenuOpen()" aria-controls="mobile-navigation" aria-label="Open navigation menu" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 xl:hidden">
+
+          <button
+            type="button"
+            (click)="toggleMobileMenu()"
+            [attr.aria-expanded]="mobileMenuOpen()"
+            aria-controls="mobile-navigation"
+            aria-label="Open navigation menu"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-xs hover:border-sunset-rose/40 hover:text-sunset-rose transition-colors xl:hidden">
             <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
           </button>
         </div>
@@ -47,18 +65,18 @@ import { SoundService } from '../../services/sound.service';
         <div class="modal-panel w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl sm:p-6">
           <div class="mb-4 flex items-center justify-between gap-3 border-b border-slate-200 pb-3">
             <h2 id="navigation-title" class="font-heading text-lg font-bold text-slate-900">Explore YourGrowth</h2>
-            <button type="button" (click)="closeMobileMenu()" aria-label="Close navigation menu" class="h-11 w-11 shrink-0 rounded-full bg-slate-100 text-lg text-slate-700">✕</button>
+            <button type="button" (click)="closeMobileMenu()" aria-label="Close navigation menu" class="h-11 w-11 shrink-0 rounded-full bg-slate-100 hover:bg-slate-200 text-lg text-slate-700">✕</button>
           </div>
           <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
             @for (link of links; track link.path) {
-              <a [routerLink]="link.path" routerLinkActive="bg-slate-100" ariaCurrentWhenActive="page" (click)="closeMobileMenu()" class="min-w-0 rounded-xl px-3 py-3 hover:bg-slate-50">
+              <a [routerLink]="link.path" routerLinkActive="bg-slate-100 ring-1 ring-slate-200/80" ariaCurrentWhenActive="page" (click)="closeMobileMenu()" class="min-w-0 rounded-xl px-3.5 py-3 hover:bg-slate-50 transition-colors">
                 <span class="block font-heading text-sm font-bold text-slate-900">{{ link.label }}</span>
-                <span class="mt-0.5 block text-xs leading-relaxed text-slate-500">{{ link.description }}</span>
+                <span class="mt-0.5 block text-xs leading-relaxed text-slate-600">{{ link.description }}</span>
               </a>
             }
           </nav>
-          <button type="button" (click)="onOpenLeadModal()" class="mt-5 w-full rounded-xl bg-slate-900 px-4 py-3.5 font-heading text-sm font-bold text-white">Discuss My Business →</button>
-          <button type="button" (click)="sound.toggleMute()" [attr.aria-pressed]="!sound.isMuted()" class="mt-2 w-full rounded-xl px-4 py-3 text-xs font-semibold text-slate-600">{{ sound.isMuted() ? 'Enable interface sounds' : 'Mute interface sounds' }}</button>
+          <button type="button" (click)="onOpenLeadModal()" class="mt-5 w-full min-h-11 rounded-xl bg-gradient-to-r from-sunset-rose via-electric-violet to-cyber-cyan px-4 py-3.5 font-heading text-sm font-bold text-white shadow-sm">Discuss My Business →</button>
+          <button type="button" (click)="sound.toggleMute()" [attr.aria-pressed]="!sound.isMuted()" class="mt-2 w-full min-h-11 rounded-xl px-4 py-3 text-xs font-semibold text-slate-600 hover:bg-slate-50">{{ sound.isMuted() ? 'Enable interface sounds' : 'Mute interface sounds' }}</button>
         </div>
       </dialog>
     }
@@ -70,7 +88,7 @@ export class NavbarComponent {
   @Output() openLeadModal = new EventEmitter<void>();
   public readonly links = [
     { path: '/services', label: 'Services', description: 'Find help for your current business challenge.' },
-    { path: '/comparison', label: 'Customer Journey', description: 'See where visitors and inquiries can get stuck.' },
+    { path: '/pricing', label: 'Pricing', description: 'Compare starting prices, bundles, and market rates.' },
     { path: '/calculator', label: 'Growth Planner', description: 'Explore a scenario using your own assumptions.' },
     { path: '/case-studies', label: 'Use Cases', description: 'Picture practical solutions for different businesses.' },
     { path: '/process', label: 'Process', description: 'Understand how we plan, build, and launch.' },

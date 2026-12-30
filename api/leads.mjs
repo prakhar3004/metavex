@@ -34,7 +34,8 @@ export function validateLead(input) {
     // Recompute outputs on the server; never trust a client-provided result.
     metrics.projectedExtraRevenue = Math.round(metrics.monthlyRevenue * metrics.revenueChangePercent / 100) || 0;
     metrics.hoursSavedMonthly = Math.round(metrics.manualHours * 4 * metrics.automationSharePercent / 100);
-    lead.metrics = metrics;
+    // Honour the privacy choice even when an older client sends a scenario.
+    if (lead.stage !== 'private') lead.metrics = metrics;
   }
   return lead;
 }

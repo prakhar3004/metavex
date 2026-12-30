@@ -83,7 +83,7 @@
       "headers": {
         "Location": "/$1"
       },
-      "src": "/(services|services/website-development|services/meta-ads|services/whatsapp-automation|services/social-media-content|services/business-automation|about|guides|guides/whatsapp-business-app-vs-api|guides/meta-ads-for-small-business-india|guides/business-website-checklist|comparison|calculator|case-studies|process|contact)/"
+      "src": "/(services|services/website-development|services/meta-ads|services/whatsapp-automation|services/social-media-content|services/business-automation|about|guides|guides/whatsapp-business-app-vs-api|guides/meta-ads-for-small-business-india|guides/business-website-checklist|comparison|calculator|case-studies|process|pricing|privacy|terms|contact)/"
     },
     {
       "src": "/services",
@@ -144,6 +144,18 @@
     {
       "src": "/process",
       "dest": "/process/index.html"
+    },
+    {
+      "src": "/pricing",
+      "dest": "/pricing/index.html"
+    },
+    {
+      "src": "/privacy",
+      "dest": "/privacy/index.html"
+    },
+    {
+      "src": "/terms",
+      "dest": "/terms/index.html"
     },
     {
       "src": "/contact",

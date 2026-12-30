@@ -2,7 +2,7 @@
 
 Target production domain: **https://yourgrowth.digital** (migrating from `metavex.digital`).
 
-The production build generates complete HTML for seventeen public pages: seven core pages plus five service pages (website development, Meta ads, WhatsApp automation, social media content, business automation), an About page, a Guides index, and three sourced guides, each targeting its own search intent with structured data (`Organization`, `WebSite`, `WebPage`/`AboutPage`/`ContactPage`/`CollectionPage`, `SpeakableSpecification`, `BreadcrumbList`, `OfferCatalog`, `Service`, `Article`, `HowTo`, `WebApplication`, `ItemList`, and `FAQPage` where FAQs are visible). Each has its own title, description, canonical URL, social preview metadata, single `<h1>`, semantic heading hierarchy, and internal links.
+The production build generates complete HTML for twenty public pages: seven core pages plus five service pages (website development, Meta ads, WhatsApp automation, social media content, business automation), an About page, a Guides index, three sourced guides, Pricing & Rate Card 2027, Privacy notice, and Terms & refunds, each targeting its own search intent with structured data (`Organization`, `WebSite`, `WebPage`/`AboutPage`/`ContactPage`/`CollectionPage`, `SpeakableSpecification`, `BreadcrumbList`, `OfferCatalog`, `Service`, `Article`, `HowTo`, `WebApplication`, `ItemList`, and `FAQPage` where FAQs are visible). Each has its own title, description, canonical URL, social preview metadata, single `<h1>`, semantic heading hierarchy, and internal links.
 
 Organization and contact markup uses only the published name (**YourGrowth**), transparent YG logo, email (`yourgrowthdigitally@gmail.com`), and owner-confirmed phone **+91 9026231351**. There is no invented address, rating, customer count, certification, testimonial, award, or client result. The use-case page explicitly describes illustrative examples. The growth planner uses visitor-controlled assumptions with neutral defaults.
 
@@ -18,11 +18,11 @@ To transfer existing Google rankings cleanly:
 2. In [Google Search Console](https://search.google.com/search-console), add and verify the **Domain property** `yourgrowth.digital` using the DNS TXT record from Search Console in your Name.com DNS panel.
 3. Open the old `metavex.digital` property in Search Console → **Settings → Change of Address**, choose `yourgrowth.digital`, and validate that the 301 redirects pass.
 4. Submit `https://yourgrowth.digital/sitemap.xml` under the `yourgrowth.digital` property, and run URL Inspection → Request indexing for `/` and core `/services/*` and `/guides/*` URLs.
-5. Add the site to **Bing Webmaster Tools** (import from Search Console). After production deploy, run `npm run indexnow` to notify IndexNow engines (Bing, Yandex, etc.) of all 17 sitemap URLs.
+5. Add the site to **Bing Webmaster Tools** (import from Search Console). After production deploy, run `npm run indexnow` to notify IndexNow engines (Bing, Yandex, etc.) of all 20 sitemap URLs.
 
 ## After publishing & social accounts
 
-1. Confirm all seventeen canonical URLs on `https://yourgrowth.digital` return HTTP 200 with their own content, `https://metavex.digital/*` returns HTTP 301 to `https://yourgrowth.digital/*`, an invented URL returns HTTP 404, and `/api/leads` reaches the function rather than HTML.
+1. Confirm all twenty canonical URLs on `https://yourgrowth.digital` return HTTP 200 with their own content, `https://metavex.digital/*` returns HTTP 301 to `https://yourgrowth.digital/*`, an invented URL returns HTTP 404, and `/api/leads` reaches the function rather than HTML.
 2. Create a **Google Business Profile** named exactly `YourGrowth` as a service-area business across India (no public street address), using `https://yourgrowth.digital` and `+91 9026231351`.
 3. Once official **Instagram, Facebook, LinkedIn, and YouTube** pages are created for YourGrowth, add their URLs to `PROFILES` in `src/app/site.config.ts` so `Organization.sameAs`, the footer, and the About page link them automatically.
 4. List the business with matching name, phone, email, and `https://yourgrowth.digital` on Indian and agency directories (Justdial, IndiaMART, Sulekha, Clutch, GoodFirms). Ready-to-paste copy is in [BRAND-PROFILE-KIT.md](BRAND-PROFILE-KIT.md).

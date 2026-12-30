@@ -32,7 +32,7 @@ import { SERVICE_PAGES } from '../service-detail/service-pages.data';
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 py-3">
               <dt class="font-semibold text-slate-900">Website</dt>
-              <dd class="sm:col-span-2 text-slate-700">yourgrowth.digital</dd>
+              <dd class="sm:col-span-2 text-slate-700"><a routerLink="/" class="font-semibold text-electric-violet underline underline-offset-4">yourgrowth.digital</a></dd>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 py-3">
               <dt class="font-semibold text-slate-900">What we do</dt>
@@ -44,13 +44,13 @@ import { SERVICE_PAGES } from '../service-detail/service-pages.data';
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 py-3">
               <dt class="font-semibold text-slate-900">Pricing</dt>
-              <dd class="sm:col-span-2 text-slate-700">A written breakdown of fees and third-party costs before work starts</dd>
+              <dd class="sm:col-span-2 text-slate-700"><a routerLink="/pricing" class="underline text-electric-violet">Rate Card 2027 launch prices (from ₹9,999, excl. GST) & market benchmarks</a>, followed by a fixed written proposal within 48 hours</dd>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 py-3">
               <dt class="font-semibold text-slate-900">Contact</dt>
               <dd class="sm:col-span-2 text-slate-700">
                 <a href="tel:+919026231351" class="font-semibold text-electric-violet underline underline-offset-4">+91 9026231351</a> (call or WhatsApp) ·
-                <a href="mailto:yourgrowthdigitally@gmail.com" class="font-semibold text-electric-violet underline underline-offset-4 break-all">yourgrowthdigitally&#64;gmail.com</a>
+                <a href="mailto:yourgrowthdigitally@gmail.com" class="font-semibold text-electric-violet underline underline-offset-4 break-words sm:whitespace-nowrap">yourgrowthdigitally&#64;gmail.com</a>
               </dd>
             </div>
             @if (profiles.length) {

@@ -23,7 +23,8 @@ test('lead validation rejects spam, missing contact details and impossible plann
   for (const change of [{ phone: '' }, { email: 'invalid' }, { name: '' }, { challenge: 'unknown' }, { stage: 'unknown' }, { websiteConfirmation: 'bot' }, { sourcePage: '//external.example' }, { metrics: { monthlyRevenue: Infinity } }]) {
     assert.throws(() => validateLead({ ...lead, ...change }));
   }
-  const result = validateLead({ ...lead, metrics: { monthlyRevenue: 500000, manualHours: 20, monthlyAdSpend: 25000, revenueChangePercent: -10, automationSharePercent: 50, projectedExtraRevenue: 99999999 } });
+  const result = validateLead({ ...lead, stage: 'early', metrics: { monthlyRevenue: 500000, manualHours: 20, monthlyAdSpend: 25000, revenueChangePercent: -10, automationSharePercent: 50, projectedExtraRevenue: 99999999 } });
+  assert.equal(validateLead({ ...lead, metrics: result.metrics }).metrics, null);
   assert.equal(result.metrics.projectedExtraRevenue, -50000);
   assert.equal(result.metrics.hoursSavedMonthly, 40);
 });

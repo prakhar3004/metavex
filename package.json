@@ -8,6 +8,8 @@
     "watch": "ng build --watch --configuration development",
     "typecheck": "ngc -p tsconfig.app.json --noEmit && node --check api/leads.mjs && node --check scripts/serve-leads-api.mjs && node --check scripts/indexnow.mjs",
     "test": "node --test tests/audit.test.cjs tests/leads-api.test.mjs",
+    "test:e2e": "playwright test",
+    "check:all": "pnpm run check && pnpm run test:e2e",
     "check": "npm run typecheck && npm test && npm run build",
     "api": "node --env-file-if-exists=.env.local scripts/serve-leads-api.mjs",
     "indexnow": "node scripts/indexnow.mjs"
@@ -30,6 +32,7 @@
     "@angular/build": "^21.2.13",
     "@angular/cli": "^21.2.13",
     "@angular/compiler-cli": "^21.2.0",
+    "@playwright/test": "1.66.1",
     "@types/three": "^0.183.1",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.5.3",

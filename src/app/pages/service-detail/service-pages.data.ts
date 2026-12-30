@@ -52,7 +52,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       'Ongoing hosting, maintenance, and support requirements'
     ],
     faqs: [
-      { question: 'How much does website development cost with YourGrowth?', answer: 'It depends on the number of pages, features, integrations, and support you need. You receive a written breakdown of fees, hosting, and any recurring platform costs before the work starts.' },
+      { question: 'How much does website development cost with YourGrowth?', answer: 'Launch rates (excl. GST, valid till 31 March 2027 for our first 10 founding clients) start at ₹9,999 for a 1-page site (7 days, std ₹13,499), ₹26,999 for a 5-page Starter site, ₹46,999 for a Growth CMS site, ₹1,09,999 for Premium, and ₹49,999 for Store Starter. Typical Indian agency quotes for 5–10 page sites run ₹40k–₹1.5L.' },
       { question: 'Can you improve my existing website instead of rebuilding it?', answer: 'Yes, when that makes sense. We review your current site first. Targeted changes to content, speed, or contact options may be enough; a rebuild is suggested only when the current setup limits what you need.' },
       { question: 'Will my website work well on mobile phones?', answer: 'Yes. Every layout is planned for phones first and tested on common screen sizes, because many visitors browse on their phones.' },
       { question: 'Do you help with SEO when building a website?', answer: 'We set up the technical foundations, including page titles, descriptions, structured data, a sitemap, and fast-loading pages. Rankings depend on competition, content, and time, so no position on Google is guaranteed.' }
@@ -94,7 +94,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       'Tracking, landing page, or WhatsApp setup required before launch'
     ],
     faqs: [
-      { question: 'What budget do I need for Facebook and Instagram ads?', answer: 'There is no single right number. It depends on your product, location, and goal. We discuss a test budget you are comfortable with. Ad spend is paid directly to Meta, separate from our management fee.' },
+      { question: 'What budget do I need for Facebook and Instagram ads?', answer: 'Management fees (excl. GST) are ₹8,999/month for Ads Starter (up to ₹50,000 spend), ₹17,999/month for Ads Growth (₹50k–₹2L spend), and 10% of spend (min ₹24,999/month) for Ads Scale. Ad spend (suggested start ₹15,000–₹25,000/month) plus Meta’s 18% GST are paid directly to Meta.' },
       { question: 'Can you guarantee leads or sales from Meta ads?', answer: 'No. Results depend on your offer, market, budget, and how quickly inquiries are followed up. We agree on what to measure and review what the data shows.' },
       { question: 'Do I need a website to run Meta ads?', answer: 'Not always. Ads can lead to a WhatsApp chat, a Meta lead form, or your Instagram profile. A focused landing page often makes tracking and follow-up easier.' },
       { question: 'Who owns the ad account and data?', answer: 'We recommend running campaigns in your own Meta Business account and sharing access with us, so the account, pages, and data stay yours.' }
@@ -136,7 +136,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       'Changes and support needed after launch'
     ],
     faqs: [
-      { question: 'What is the difference between the WhatsApp Business app and the API?', answer: 'The free app suits small teams replying from one phone and offers quick replies, greetings, and a catalog. The API supports automation, several team members, and integrations, and needs Meta approval of your account and message templates.' },
+      { question: 'What is the difference between the WhatsApp Business app and the API?', answer: 'The free app suits small teams replying from one phone (setup ₹2,999 one-time, or free with Starter+ websites). The API supports automated bots (FAQ Bot ₹11,999, Booking Bot ₹21,999, AI Assistant from ₹59,999 excl. GST), several team members, and CRM sync, and needs Meta approval plus separate BSP and per-message charges.' },
       { question: 'Will automation replace my team on WhatsApp?', answer: 'No. Automation handles first replies and routine questions, then hands the conversation to your team when a customer needs help or is ready to buy.' },
       { question: 'Can WhatsApp inquiries be saved to Google Sheets or a CRM?', answer: 'Yes. Inquiry details can be recorded in Google Sheets, Zoho, or another CRM that supports integration, so your team can track follow-ups.' },
       { question: 'Is WhatsApp automation allowed?', answer: 'Yes, when it follows WhatsApp Business policies. Promotional messages need customer opt-in and approved templates, and flows are set up with those rules in mind.' }
@@ -179,7 +179,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
     faqs: [
       { question: 'Do you shoot videos or do I provide the footage?', answer: 'Both are possible. Many businesses record simple clips on a phone using our shot list, and we edit them. Professional shoots can be discussed as part of the scope.' },
-      { question: 'How many posts and Reels should my business publish?', answer: 'Consistency matters more than volume. We suggest a realistic number based on your goals, budget, and the material you can supply, then adjust after reviewing results.' },
+      { question: 'How many posts and Reels should my business publish?', answer: 'Consistency matters more than volume. Social Starter (₹13,499/mo launch, std ₹15,999, excl. GST) covers 12 posts/month including 4 Reels from your clips; Social Growth (₹29,999/mo) covers 16 posts, 6 Reels and 1 half-day shoot; Social Premium (₹71,999/mo) covers 24 posts, 12 scripted Reels and 2 shoots — all locked for 6 months.' },
       { question: 'Can social media content bring inquiries, not just likes?', answer: 'It can help when content answers real customer questions and makes the next step clear. We track profile visits and messages, but no number of followers, leads, or sales is guaranteed.' },
       { question: 'Can this content also be used in ads?', answer: 'Yes. If you choose our Meta ads service, posts and Reels that perform well organically can be tested as ads to reach more of the right people.' }
     ],
@@ -221,7 +221,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
     faqs: [
       { question: 'Which tools can you connect?', answer: 'Common choices include website forms, WhatsApp, Google Sheets, Gmail, Zoho, and payment platforms. We confirm what your current tools support before proposing a workflow.' },
-      { question: 'Do I need to buy new software for automation?', answer: 'Not always. We start with the tools you already use. If a paid platform would help, you see its cost before deciding.' },
+      { question: 'Do I need to buy new software for automation?', answer: 'Not always. We start with the tools you already use. Zoho CRM basic setup starts at ₹9,999 (std ₹11,999), Lead Capture Workflow at ₹11,999 (std ₹14,999), Automation Bundle (3) at ₹31,999, and Website AI chatbot at ₹18,999 (excl. GST). Any paid tool licence (Zoho, n8n, Zapier or AI usage) is billed directly to you.' },
       { question: 'Is my business too small for automation?', answer: 'Not necessarily. Even a simple workflow, such as saving every inquiry to one sheet and sending a reminder, can save time for a small team.' },
       { question: 'What happens if an automation stops working?', answer: 'Workflows are documented and tested before handover. Support and monitoring can be included in your plan so problems are noticed and fixed.' }
     ],

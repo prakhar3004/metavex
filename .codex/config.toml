@@ -1,0 +1,8 @@
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp"
+enabled_tools = ["resolve-library-id", "query-docs"]
+
+[mcp_servers.angular-cli]
+command = "node"
+args = ["node_modules/@angular/cli/bin/ng.js", "mcp", "--read-only"]
+startup_timeout_sec = 60

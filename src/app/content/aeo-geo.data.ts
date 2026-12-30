@@ -175,7 +175,7 @@ export const USE_CASES: readonly BusinessUseCase[] = [
   }
 ];
 
-export const PAGE_FAQS: Record<'services' | 'about' | 'process' | 'guides', readonly FaqEntry[]> = {
+export const PAGE_FAQS: Record<'services' | 'about' | 'process' | 'guides' | 'pricing', readonly FaqEntry[]> = {
   services: [
     {
       question: 'Which YourGrowth service should a business start with?',
@@ -201,7 +201,7 @@ export const PAGE_FAQS: Record<'services' | 'about' | 'process' | 'guides', read
     },
     {
       question: 'How do pricing and written proposals work at YourGrowth?',
-      answer: 'There are no fixed one-size packages or hidden charges. Before work starts, we review your requirements and share a written proposal covering deliverables, milestones, YourGrowth fees, and any third-party platform costs.'
+      answer: 'The pricing page shows launch fees (excl. GST) and published Indian market benchmarks for every service. After a free 30-minute growth audit, you receive a written proposal within 48 hours covering deliverables, milestones (50/50 or 40/40/20), our fixed fee, and direct third-party costs.'
     }
   ],
   process: [
@@ -230,6 +230,24 @@ export const PAGE_FAQS: Record<'services' | 'about' | 'process' | 'guides', read
     {
       question: 'Can YourGrowth implement what is covered in these guides?',
       answer: 'Yes. Each guide links directly to the matching YourGrowth service — website development, Meta ads management, or WhatsApp Business automation — or you can call or WhatsApp +91 9026231351.'
+    }
+  ],
+  pricing: [
+    {
+      question: 'Are YourGrowth prices inclusive of GST?',
+      answer: 'No. All published prices are in Indian rupees (₹) and exclude GST. 18% GST is added where applicable, and Meta also adds 18% GST on ad spend paid directly to Meta.'
+    },
+    {
+      question: 'How do payment milestones work?',
+      answer: 'Projects up to ₹30,000 are paid 50% to start and 50% before going live. Projects above ₹30,000 follow 40% to start, 40% at design approval and 20% before going live. Monthly ads, social media and bundle plans are billed in advance with a 3-month minimum, then 30 days’ notice.'
+    },
+    {
+      question: 'How long are the founding-client launch prices valid?',
+      answer: 'Founding-client launch prices apply to our first 10 signed clients or new orders signed by 31 March 2027, whichever comes first. Standard prices apply from 1 April 2027. Social media plans lock your launch price for 6 continuous months, and bundles lock it for 12 months.'
+    },
+    {
+      question: 'Are ad spend, hosting, domains and software included in your fee?',
+      answer: 'No. Ad spend, domain renewals, hosting, Shopify, Razorpay transaction charges, WhatsApp BSP/per-message fees, Zoho licences, automation tools and AI API usage are paid directly by you to each provider with zero markup from YourGrowth.'
     }
   ]
 };

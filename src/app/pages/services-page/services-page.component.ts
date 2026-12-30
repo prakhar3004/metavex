@@ -47,9 +47,9 @@ import { SERVICE_PAGES } from '../service-detail/service-pages.data';
           </button>
 
           <a
-            routerLink="/calculator"
+            routerLink="/pricing"
             class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-white border border-slate-200 text-slate-800 font-heading font-bold text-xs sm:text-sm hover:bg-slate-50 transition-all text-center">
-            Explore a Growth Scenario →
+            Compare Starting Prices →
           </a>
         </div>
 

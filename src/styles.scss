@@ -37,7 +37,7 @@ html, body {
   background-color: #FAFBFC;
   color: #0F172A;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
   width: 100%;
   scroll-behavior: smooth;
@@ -233,6 +233,15 @@ html {
   overflow-x: clip;
 }
 body { min-width: 280px; overflow-x: clip; }
+app-navbar { display: block; position: sticky; top: 0; z-index: 50; }
+.tracking-panel { max-height: 50dvh; overflow-y: auto; }
+body:has(.tracking-panel) { padding-bottom: 14rem; }
+body:has(.tracking-panel) :focus-visible { scroll-margin-bottom: 14rem; }
+.floating-chat, .tracking-panel { margin-bottom: env(safe-area-inset-bottom); }
+app-footer footer { padding-bottom: 6.5rem; }
+main .text-slate-500, footer .text-slate-500 { color: #475569; }
+main .text-sky-600 { color: #0369a1; }
+section[id] { scroll-margin-top: 5.5rem; }
 app-root, main, section, article, footer { min-width: 0; }
 .grid > *, .flex > * { min-width: 0; }
 h1, h2, h3, h4, p, li, label, button, a, pre, span { overflow-wrap: anywhere; }
@@ -300,7 +309,8 @@ input[type="range"]::-moz-range-track {
 }
 @media (pointer: coarse) {
   footer ul a { display: flex; align-items: center; min-height: 44px; }
-  input[type="range"] { min-height: 12px; }
+  input[type="range"] { min-height: 44px; background: transparent; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 9999px; background: #E2E8F0; }
 }
 @media (max-width: 479px) {
   .modal-panel { border-radius: 1rem; }

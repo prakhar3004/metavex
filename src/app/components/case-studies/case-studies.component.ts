@@ -35,7 +35,7 @@ import { SoundService } from '../../services/sound.service';
                 <span class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] text-slate-600 font-mono">{{ tag }}</span>
               }
             </div>
-            <button type="button" (click)="openModal(item)" class="mt-auto text-left font-heading font-bold text-sm text-sunset-rose hover:text-electric-violet py-2" [attr.aria-label]="'Explore example: ' + item.title">Explore This Approach →</button>
+            <button type="button" (click)="openModal(item)" class="mt-auto text-left font-heading font-bold text-sm text-sunset-rose hover:text-electric-violet py-2" [attr.aria-label]="'Explore This Approach: ' + item.title">Explore This Approach →</button>
           </article>
         }
       </div>

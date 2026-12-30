@@ -8,7 +8,8 @@ import { CaseStudiesComponent } from '../../components/case-studies/case-studies
 import { BlueprintComponent } from '../../components/blueprint/blueprint.component';
 import { SocialProofComponent } from '../../components/social-proof/social-proof.component';
 import { FaqComponent } from '../../components/faq/faq.component';
-import { GUIDES } from '../../pages/guides/guides.data';
+import { NEW_YEAR_OFFER, REFERRAL_OFFER, STARTING_PRICES } from '../../content/pricing';
+import { GUIDES } from '../guides/guides.data';
 
 @Component({
   selector: 'app-home',
@@ -63,12 +64,12 @@ import { GUIDES } from '../../pages/guides/guides.data';
           </h1>
 
           <!-- High-Conversion Subtitle: Direct Fayda / Benefit -->
-          <p class="max-w-2xl text-slate-600 text-base sm:text-lg font-normal leading-relaxed mb-6 sm:mb-7 px-1 sm:px-0">
+          <p class="max-w-2xl text-slate-600 text-base sm:text-lg font-normal leading-relaxed mb-5 sm:mb-6 px-1 sm:px-0">
             Getting clicks, but too few customers? Make the next step easier. YourGrowth builds fast websites, runs Meta ads, and connects WhatsApp follow-ups so interested people can explore your offer, get answers, and reach your team.
           </p>
 
           <!-- Dual Magnetic CTAs -->
-          <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 mb-8 sm:mb-10 w-full sm:w-auto px-2 sm:px-0">
+          <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 mb-3 w-full sm:w-auto px-2 sm:px-0">
 
             <!-- Primary CTA Button - Cyber Sunset -->
             <button
@@ -81,15 +82,19 @@ import { GUIDES } from '../../pages/guides/guides.data';
               </svg>
             </button>
 
-            <!-- Secondary Explore Services CTA -->
+            <!-- Secondary Starting Prices CTA -->
             <a
-              routerLink="/services"
+              routerLink="/pricing"
               class="w-full sm:w-auto px-6 sm:px-7 py-3 sm:py-3.5 rounded-2xl bg-white/90 hover:bg-white border border-slate-200/90 hover:border-sunset-rose/40 text-slate-800 hover:text-slate-950 font-heading font-bold text-xs sm:text-sm tracking-wide backdrop-blur-xl shadow-xs hover:shadow-md transition-all duration-200 flex items-center justify-center gap-2">
-              <span>Find the Right Service</span>
+              <span>See Starting Prices</span>
               <span class="text-xs font-mono text-sunset-rose">→</span>
             </a>
 
           </div>
+
+          <p class="text-xs sm:text-sm font-mono text-slate-600 mb-7 sm:mb-9">
+            Free 30-minute growth audit • Founding launch rates till 31 March 2027 • Excl. GST
+          </p>
 
           <!-- Micro Trust Signals Bar - Grounded & Believable -->
           <div class="w-full max-w-4xl p-1 rounded-2xl gradient-border-wrapper shadow-lg">
@@ -122,6 +127,61 @@ import { GUIDES } from '../../pages/guides/guides.data';
 
       </section>
 
+      <!-- NEW YEAR 2027 OFFER BANNER (Cyber Sunset Light Theme) -->
+      <section class="py-4 sm:py-6 px-3.5 sm:px-6 lg:px-8 max-w-7xl mx-auto" aria-labelledby="new-year-offer-heading">
+        <div class="p-1 rounded-2xl sm:rounded-3xl gradient-border-wrapper shadow-md">
+          <div class="gradient-border-inner rounded-[14px] sm:rounded-[22px] p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 min-w-0">
+              <div class="inline-flex flex-col items-center justify-center shrink-0 w-24 h-24 rounded-2xl bg-gradient-to-br from-sunset-rose via-electric-violet to-cyber-cyan text-white shadow-md">
+                <span class="font-heading text-2xl font-black leading-none">20%</span>
+                <span class="font-mono text-xs font-bold uppercase tracking-wider mt-1">OFF</span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sunset-rose/10 border border-sunset-rose/25 text-sunset-rose text-xs font-mono font-bold uppercase tracking-wider">
+                    {{ newYear.badge }}
+                  </span>
+                  <span class="text-xs font-mono text-slate-600 font-semibold">Valid till {{ newYear.validTill }}</span>
+                </div>
+                <h2 id="new-year-offer-heading" class="font-heading text-xl sm:text-2xl font-extrabold text-slate-900">
+                  {{ newYear.headline }}
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed max-w-2xl">
+                  {{ newYear.summary }}
+                </p>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                  Non-stackable with Founding-Client Launch Rates or bundles — whichever single offer is lower applies. Excl. GST &amp; direct third-party costs.
+                </p>
+                <p class="text-xs text-electric-violet font-semibold mt-2 leading-relaxed">
+                  + {{ referral.badge }}: <strong class="text-slate-900">{{ referral.discount }}</strong> (verified referral, max 20%/invoice) · <a routerLink="/pricing" fragment="referral-offer" class="underline underline-offset-2 hover:text-sunset-rose">Details</a>
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-stretch gap-2.5 shrink-0 lg:w-60">
+              <button
+                type="button"
+                (click)="copyOfferCode()"
+                [attr.aria-label]="'Copy offer code ' + newYear.code"
+                class="min-h-11 px-4 py-2.5 rounded-xl bg-slate-50 hover:bg-white border border-dashed border-electric-violet/60 text-slate-900 font-mono text-xs sm:text-sm font-bold tracking-wider transition-colors">
+                {{ codeCopied() ? 'Copied: ' + newYear.code : 'Code: ' + newYear.code }}
+              </button>
+              <button
+                type="button"
+                (click)="onOpenAudit()"
+                class="min-h-11 px-5 py-3 rounded-xl bg-gradient-to-r from-sunset-rose via-electric-violet to-cyber-cyan text-white font-heading font-bold text-xs sm:text-sm shadow-sm hover:opacity-95 transition-opacity">
+                Claim 20% Offer →
+              </button>
+              <a
+                routerLink="/pricing"
+                fragment="new-year-offer"
+                class="text-center text-xs font-semibold text-electric-violet hover:text-sunset-rose underline underline-offset-4 py-1">
+                Read offer conditions
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 2. QUICK NAVIGATION PORTAL (Browse Dedicated Pages) -->
       <section class="py-6 sm:py-8 px-3.5 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div class="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-sm">
@@ -134,37 +194,37 @@ import { GUIDES } from '../../pages/guides/guides.data';
 
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
             <a routerLink="/services" class="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-sunset-rose/40 text-center transition-all hover:shadow-md group flex flex-col items-center justify-center">
-              <span class="text-xl sm:text-2xl block mb-1.5">⚡</span>
+              <span class="text-xl sm:text-2xl block mb-1.5" aria-hidden="true">⚡</span>
               <span class="font-heading font-bold text-xs sm:text-sm text-slate-900 block group-hover:text-sunset-rose">Services</span>
               <span class="text-[9px] sm:text-[10px] font-mono text-slate-500">Find your fit</span>
             </a>
 
-            <a routerLink="/comparison" class="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-sunset-rose/40 text-center transition-all hover:shadow-md group flex flex-col items-center justify-center">
-              <span class="text-xl sm:text-2xl block mb-1.5">⚖️</span>
-              <span class="font-heading font-bold text-xs sm:text-sm text-slate-900 block group-hover:text-sunset-rose">Comparison</span>
-              <span class="text-[9px] sm:text-[10px] font-mono text-slate-500">Spot the gaps</span>
+            <a routerLink="/pricing" class="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-sunset-rose/40 text-center transition-all hover:shadow-md group flex flex-col items-center justify-center">
+              <span class="text-xl sm:text-2xl block mb-1.5" aria-hidden="true">₹</span>
+              <span class="font-heading font-bold text-xs sm:text-sm text-slate-900 block group-hover:text-sunset-rose">Pricing</span>
+              <span class="text-[9px] sm:text-[10px] font-mono text-slate-500">Starting fees</span>
             </a>
 
             <a routerLink="/calculator" class="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-sunset-rose/40 text-center transition-all hover:shadow-md group flex flex-col items-center justify-center">
-              <span class="text-xl sm:text-2xl block mb-1.5">📊</span>
+              <span class="text-xl sm:text-2xl block mb-1.5" aria-hidden="true">🧮</span>
               <span class="font-heading font-bold text-xs sm:text-sm text-slate-900 block group-hover:text-sunset-rose">Growth Planner</span>
               <span class="text-[9px] sm:text-[10px] font-mono text-slate-500">Try a scenario</span>
             </a>
 
             <a routerLink="/case-studies" class="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-sunset-rose/40 text-center transition-all hover:shadow-md group flex flex-col items-center justify-center">
-              <span class="text-xl sm:text-2xl block mb-1.5">📁</span>
+              <span class="text-xl sm:text-2xl block mb-1.5" aria-hidden="true">📁</span>
               <span class="font-heading font-bold text-xs sm:text-sm text-slate-900 block group-hover:text-sunset-rose">Use Cases</span>
               <span class="text-[9px] sm:text-[10px] font-mono text-slate-500">Example solutions</span>
             </a>
 
             <a routerLink="/process" class="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-sunset-rose/40 text-center transition-all hover:shadow-md group flex flex-col items-center justify-center">
-              <span class="text-xl sm:text-2xl block mb-1.5">🛣️</span>
+              <span class="text-xl sm:text-2xl block mb-1.5" aria-hidden="true">🛣️</span>
               <span class="font-heading font-bold text-xs sm:text-sm text-slate-900 block group-hover:text-sunset-rose">Our Process</span>
               <span class="text-[9px] sm:text-[10px] font-mono text-slate-500">Plan to launch</span>
             </a>
 
             <a routerLink="/contact" class="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-sunset-rose/40 text-center transition-all hover:shadow-md group flex flex-col items-center justify-center">
-              <span class="text-xl sm:text-2xl block mb-1.5">📞</span>
+              <span class="text-xl sm:text-2xl block mb-1.5" aria-hidden="true">📞</span>
               <span class="font-heading font-bold text-xs sm:text-sm text-slate-900 block group-hover:text-sunset-rose">Contact Us</span>
               <span class="text-[9px] sm:text-[10px] font-mono text-slate-500">Start a conversation</span>
             </a>
@@ -178,19 +238,57 @@ import { GUIDES } from '../../pages/guides/guides.data';
       <!-- 4. CORE SERVICES BENTO GRID -->
       <app-services-bento></app-services-bento>
 
-      <!-- 5. INTERACTIVE ROI CALCULATOR -->
+      <!-- 5. STARTING PRICES STRIP (Previous Light Cyber Sunset Theme) -->
+      <section class="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" aria-labelledby="home-pricing-heading">
+        <div class="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-wider text-sunset-rose font-bold">Transparent Starting Fees</span>
+              <h2 id="home-pricing-heading" class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+                Where Do You Need Help?
+              </h2>
+            </div>
+            <a routerLink="/pricing" class="text-xs sm:text-sm font-heading font-bold text-electric-violet hover:text-sunset-rose underline underline-offset-4 transition-colors shrink-0">
+              Compare inclusions & timelines →
+            </a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            @for (service of prices; track service.slug) {
+              <a [routerLink]="['/services', service.slug]" class="flex flex-col justify-between p-4 rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-sunset-rose/40 hover:shadow-md transition-all group">
+                <div>
+                  <h3 class="font-heading font-bold text-sm text-slate-900 group-hover:text-sunset-rose transition-colors leading-snug">{{ service.name }}</h3>
+                  <p class="text-[11px] font-mono text-slate-500 mt-1">{{ service.time }}</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-baseline justify-between gap-2">
+                  <div>
+                    <span class="text-xs font-mono uppercase text-slate-500 block">From @if (service.standardFee) { <span class="line-through ml-1">{{ service.standardFee }}</span> }</span>
+                    <span class="font-heading font-black text-lg text-slate-900">{{ service.fee }}</span>
+                    <span class="text-xs text-slate-600 block">{{ service.unit }}</span>
+                  </div>
+                  <span class="text-electric-violet font-bold text-base group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
+                </div>
+              </a>
+            }
+          </div>
+          <p class="mt-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Founding-client rates (first 10 clients or till 31 March 2027), excl. GST. Ad spend, hosting, domains, BSP & software paid directly by you. <a routerLink="/pricing" fragment="justification" class="font-semibold text-electric-violet hover:text-sunset-rose underline underline-offset-4">Why these rates? Compare market benchmarks →</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- 6. INTERACTIVE ROI CALCULATOR -->
       <app-roi-calculator (claimBlueprint)="onClaimBlueprint($event)"></app-roi-calculator>
 
-      <!-- 6. ILLUSTRATIVE USE CASES -->
+      <!-- 7. ILLUSTRATIVE USE CASES -->
       <app-case-studies></app-case-studies>
 
-      <!-- 7. PROJECT PROCESS -->
+      <!-- 8. PROJECT PROCESS -->
       <app-blueprint></app-blueprint>
 
-      <!-- 8. WORKING PRINCIPLES -->
+      <!-- 9. BUSINESSES & PROJECT IDEAS (Light Cyber Sunset Theme) -->
       <app-social-proof></app-social-proof>
 
-      <!-- 9. PRACTICAL GUIDES HUB -->
+      <!-- 10. PRACTICAL GUIDES HUB -->
       <section class="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" aria-labelledby="home-guides-heading">
         <div class="text-center max-w-2xl mx-auto mb-7">
           <span class="text-xs font-mono uppercase tracking-wider text-sunset-rose font-bold">Sourced Guides</span>
@@ -218,7 +316,19 @@ import { GUIDES } from '../../pages/guides/guides.data';
 })
 export class HomeComponent {
   public readonly showHeroAnimation = signal(false);
+  public readonly codeCopied = signal(false);
+  public readonly newYear = NEW_YEAR_OFFER;
+  public readonly referral = REFERRAL_OFFER;
+  public readonly prices = STARTING_PRICES;
   public readonly guides = GUIDES;
+
+  public copyOfferCode() {
+    if (typeof navigator === 'undefined' || !navigator.clipboard) return;
+    void navigator.clipboard.writeText(this.newYear.code).then(() => {
+      this.codeCopied.set(true);
+      setTimeout(() => this.codeCopied.set(false), 2500);
+    }).catch(() => {});
+  }
 
   constructor() {
     afterNextRender(() => this.showHeroAnimation.set(
